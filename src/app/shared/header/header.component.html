@@ -1,0 +1,75 @@
+<header
+    class="w-full bg-[#0d0f12] py-4 px-4 md:px-6 flex items-center justify-between font-sans selection:bg-orange-500 relative">
+
+    <div
+        class="flex items-center bg-[#1a1d21] px-5 py-1 rounded-md border border-zinc-800/40 transform -skew-x-12 z-50">
+        <div class="transform skew-x-12 flex items-center tracking-wider italic font-black text-2xl">
+            <img src="assets/images/icons/doublestar.png" alt="Logo" width="150px">
+        </div>
+    </div>
+
+    <div class="flex items-center z-40">
+
+        <button (click)="toggleMobileMenu()" [class.rotate-45]="isMobileMenuOpen()"
+            class="flex md:hidden items-center justify-center bg-[#1a1d21] text-white border border-zinc-800/60 w-15 h-15 rounded-full transition-transform duration-300 focus:outline-none text-3xl font-light leading-none shadow-lg">
+            <span class="transform -translate-y-[2px]">+</span>
+        </button>
+
+        <div [class.hidden]="!isMobileMenuOpen()"
+            class="md:flex absolute md:relative top-[calc(100%+12px)] left-4 right-4 md:top-auto md:left-auto md:right-auto flex-col md:flex-row bg-[#1a1d21] rounded-md border border-zinc-800/50 p-4 md:p-1 transform skew-x-0 md:-skew-x-12 shadow-2xl md:shadow-none transition-all duration-300">
+
+            <div
+                class="flex flex-col md:flex-row transform skew-x-0 md:skew-x-12 items-start md:items-center gap-4 md:gap-0 w-full">
+
+                <nav
+                    class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 px-2 md:px-6 text-zinc-400 font-medium text-lg w-full md:w-auto">
+                    <a routerLink="#"
+                        class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block border-b border-zinc-800/30 md:border-none pb-2 md:pb-0">Modelos</a>
+                    <a routerLink="#"
+                        class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block border-b border-zinc-800/30 md:border-none pb-2 md:pb-0">Nosotros</a>
+                    <a routerLink="#"
+                        class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block">Contacto</a>
+                </nav>
+
+                <div class="hidden md:block h-6 w-[1px] bg-zinc-700/60 mx-2"></div>
+
+                <div class="hidden md:flex items-center gap-5 pl-4 pr-2 text-zinc-400">
+
+                    <button class="hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4" viewBox="0 0 16 16">
+                            <path
+                                d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278" />
+                        </svg>
+                    </button>
+
+                    <div class="flex items-center gap-1.5 text-[11px] text-zinc-300 leading-tight">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-4 h-4 text-zinc-400">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                        </svg>
+                        <div class="flex flex-col">
+                            <span>Godoy Cruz,</span>
+                            <span class="text-zinc-500">Mendoza, Argentina</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/tu-numero" target="_blank"
+                        class="bg-[#c85a32] text-[#0d0f12] p-2 rounded-md hover:bg-[#b04f2b] transition-colors duration-200 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4 text-black"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556m-3.56 10.219c-.134.272-.68.537-.993.57-.27.03-.618.057-1.192-.128-.276-.088-.61-.19-.974-.352-1.543-.687-2.532-2.26-2.609-2.362-.077-.102-.622-.826-.622-1.575 0-.749.393-1.118.534-1.267.141-.15.308-.188.411-.188.103 0 .207.001.297.006.09.004.212-.033.332.253.123.294.42 1.02.457 1.094.037.074.062.161.012.261-.05.1-.076.163-.153.253-.077.09-.161.2-.23.275-.078.077-.159.16-.068.316.091.155.405.67.868 1.082.597.53 1.101.694 1.256.772.155.077.245.066.336-.04.09-.107.393-.458.498-.614.106-.156.212-.131.356-.077.143.055.91.43 1.066.509.156.078.26.117.298.182.038.065.038.375-.096.647M1H2a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5z" />
+                        </svg>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</header>

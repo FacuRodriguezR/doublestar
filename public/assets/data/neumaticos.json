@@ -1,0 +1,50 @@
+[
+  {
+    "modelo": "FM518",
+    "category": "auto",
+    "subcategoty": "",
+    "feature": "UHP",
+    "measurement": "215/65R16, 215/70R16, 225/70R16, 235/70R16, 245/70R16, 265/70R16, 215/60R17, 225/60R17, 225/65R17, 235/55R17, 235/60R17, 235/65R17, 245/65R17, 265/65R17, 215/55R18, 225/50R18, 225/55R18, 225/60R18, 235/50R18, 235/55R18, 235/60R18, 235/65R18, 245/60R18, 255/55R18, 285/60R18, 225/55R19, 235/50R19, 235/55R19, 245/55R19, 255/50R19, 255/55R19, 245/50R20, 245/55R20, 285/50R20",
+    "image": "/assets/images/neumaticos/1-fm518-m.webp"
+  },
+  {
+    "modelo": "KT3000",
+    "category": "auto",
+    "subcategoty": "",
+    "feature": "HT",
+    "measurement": "155/65R13, 155/70R13, 155/80R13, 165/65R13, 165/70R13, 165/80R13, 175/60R13, 175/70R13, 185/70R13, 155/65R14, 165/60R14, 165/70R14, 175/65R14, 175/70R14, 185/60R14, 185/65R14, 185/70R14, 195/60R14, 195/70R14, 205/60R14, 205/70R14, 215/70R14, 175/65R15, 185/55R15, 185/60R15, 185/65R15, 195/50R15, 195/55R15, 195/60R15, 195/65R15, 205/60R15, 205/65R15, 205/70R15, 215/60R15, 215/65R15, 215/70R15, 225/60R15, 195/50R16, 195/55R16, 195/60R16, 205/55R16, 205/60R16, 205/65R16, 215/55R16, 215/60R16, 215/65R16, 225/55R16, 225/60R16, 235/60R16, 215/55R17, 215/60R17",
+    "image": "/assets/images/neumaticos/1-kt3000-m.webp"
+  },
+  {
+    "modelo": "FM501",
+    "category": "camioneta",
+    "subcategoty": "PICKUP",
+    "feature": "AT",
+    "measurement": "235/75R15, 235/70R16, 245/70R16, 265/70R16, 235/65R17, 245/65R17, 265/65R17, 265/70R17, 265/60R18, 275/65R18, 265/50R20, 275/55R20, 275/60R20, 31x10.50R15 LT, LT215/75R15, LT215/85R16, LT235/85R16, LT225/75R16, LT245/75R16, LT265/75R16, LT285/75R16, LT265/70R17, LT285/70R17, LT275/65R20",
+    "image": "/assets/images/neumaticos/1-fm501-m.webp"
+  },
+  {
+    "modelo": "FM523",
+    "category": "camioneta",
+    "subcategoty": "SUV",
+    "feature": "MT",
+    "measurement": "27x8.50R14 LT, 31x10.50R15 LT, 33x12.50R15 LT, LT235/75R15, LT245/75R16, LT265/75R16, LT285/75R16, 33x12.50R17 LT, LT265/70R17, LT285/70R17, 33x12.50R18 LT, LT215/75R15, LT225/75R16, LT235/70R16, LT235/85R16, LT245/70R16, LT265/65R17, 32x11.50R15 LT, 35x12.50R17 LT, 35x12.50R18 LT, 33x12.50R20 LT, 35x12.50R20 LT, 37x13.50R20 LT, 33x12.50R22 LT, 35x12.50R22 LT, 37x13.50R22 LT",
+    "image": "/assets/images/neumaticos/1-fm523-m.webp"
+  },
+  {
+    "modelo": "FM913",
+    "category": "utilitario",
+    "subcategoty": "VAN",
+    "feature": "VAN",
+    "measurement": "175R14C, 185R14C, 195R14C, 205/75R14C, 195/70R15C, 195R15C, 205/70R15C, 205/75R15C, 215/75R15C, 225/75R15C, 175/75R16C, 185/75R16C, 195/75R16C, 215/70R16C, 215/75R16C",
+    "image": "/assets/images/neumaticos/1-fm913-m.webp"
+  },
+  {
+    "modelo": "FM916",
+    "category": "utilitario",
+    "subcategoty": "VAN",
+    "feature": "VAN",
+    "measurement": "185R14C, 195/70R15C, 205/65R15C, 215/65R15C, 225/70R15C, 195/60R16C, 195/65R16C, 205/65R16C, 205/75R16C, 205R16C, 215/60R16C, 215/65R16C, 215/75R16C, 225/65R16C, 225/75R16C, 235/65R16C",
+    "image": "/assets/images/neumaticos/1-vanfm916-m.webp"
+  }
+]

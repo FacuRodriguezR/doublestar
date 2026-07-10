@@ -1,0 +1,73 @@
+<div class="relative w-full h-[500px] md:h-[600px] lg:h-[650px] overflow-hidden group bg-neutral-900">
+
+    <div class="flex h-full transition-transform duration-500 ease-out"
+        [style.transform]="'translateX(-' + currentIndex() * 100 + '%)'">
+
+        @for (slide of slides; track $index) {
+        <div class="min-w-full h-full relative flex items-center">
+
+            <div class="absolute inset-0 w-full h-full z-0">
+                <img [src]="slide.imageMobile" [alt]="slide.titlePart1"
+                    class="block md:hidden w-full h-full object-cover">
+                <img [src]="slide.image" [alt]="slide.titlePart1" class="hidden md:block w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 container mx-auto px-6 md:px-16 max-w-4xl select-none text-left">
+
+                <span
+                    class="font-montserrat inline-block bg-emerald-950/80 text-emerald-400 text-xs md:text-sm font-semibold tracking-wider px-3 py-1.5 rounded-md border border-emerald-500/30 mb-4 uppercase">
+                    {{ slide.badge }}
+                </span>
+
+                <h1
+                    class="font-roboto-slab text-white font-medium text-4xl md:text-6xl tracking-tight leading-none uppercase drop-shadow-md">
+                    {{ slide.titlePart1 }} <br>
+                    <span class="text-orange-500">{{ slide.titlePart2 }}</span>
+                </h1>
+
+            </div>
+
+        </div>
+        }
+    </div>
+
+    <button (click)="prev()"
+        class="absolute top-1/2 left-4 md:left-6 -translate-y-1/2 bg-neutral-900/40 hover:bg-neutral-900/60 text-white/70 hover:text-white rounded-lg p-2 md:p-3 shadow-lg backdrop-blur-sm transition-all z-20 border border-white/10 duration-300">
+        <svg class="w-5 h-5 md:w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+    </button>
+
+    <button (click)="next()"
+        class="absolute top-1/2 right-4 md:right-6 -translate-y-1/2 bg-neutral-900/40 hover:bg-neutral-900/60 text-white/70 hover:text-white rounded-lg p-2 md:p-3 shadow-lg backdrop-blur-sm transition-all z-20 border border-white/10 duration-300">
+        <svg class="w-5 h-5 md:w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+    </button>
+
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+        @for (slide of slides; let i = $index; track i) {
+        <button (click)="goTo(i)" class="h-1.5 rounded-full transition-all duration-300"
+            [class.bg-white]="i === currentIndex()" [class.w-8]="i === currentIndex()"
+            [class.w-2]="i !== currentIndex()" [class.bg-white/40]="i !== currentIndex()">
+        </button>
+        }
+    </div>
+
+    <div class="absolute bottom-6 right-6 z-20 hidden md:block">
+        <div class="relative w-11 h-11">
+            <svg class="w-full h-full transform -rotate-90">
+                <circle cx="50%" cy="50%" r="40%" stroke="rgba(255,255,255,0.15)" stroke-width="2.5"
+                    fill="rgba(0,0,0,0.3)" />
+                <circle cx="50%" cy="50%" r="40%" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"
+                    [attr.stroke-dasharray]="125.6" [attr.stroke-dashoffset]="125.6 - (progress() / 100 * 125.6)"
+                    class="transition-all duration-100" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center text-white font-medium text-[10px]">
+                {{ remainingSeconds() }}s
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,37 @@
+<div class="w-full py-12 bg-[#EBEBEB]">
+    <div class="max-w-[1200px] mx-auto px-4">
+
+        <h2 class="text-center text-4xl md:text-5xl font-bold text-[#C75F40] mb-12 font-roboto-slab">
+            Productos destacados
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            @for (producto of productos; track $index) {
+            <a [routerLink]="producto.routerPath"
+                class="block bg-[#F4F4F4] border border-gray-300 rounded-xl p-6 relative group hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+
+                <div class="flex justify-between items-center mb-6 z-20 relative">
+                    <h3 class="text-3xl font-bold text-gray-800 tracking-tight">
+                        {{ producto.title }}
+                    </h3>
+
+                    <span class="px-3 py-1 text-sm font-bold text-white rounded-md"
+                        [class.bg-[#CB5D36]]="producto.tag === 'TBR'" [class.bg-[#498654]]="producto.tag === 'PCR'">
+                        {{ producto.tag }}
+                    </span>
+                </div>
+
+                <div class="relative w-full aspect-square flex flex-col justify-end items-center z-10">
+                    <img [src]="producto.image" [alt]="producto.title"
+                        class="object-contain h-[90%] w-auto z-10 drop-shadow-2xl transition-transform duration-300 group-hover:scale-105">
+
+                    <div class="absolute bottom-0 w-2/3 h-6 bg-black/40 blur-xl rounded-[100%] z-0"></div>
+                </div>
+
+            </a>
+            }
+
+        </div>
+    </div>
+</div>

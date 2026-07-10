@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+
+@theme {
+  /* --- Fuentes --- */
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-roboto-slab: 'Roboto Slab', serif;
+
+  /* --- Colores de Acento --- */
+  --color-acento-1: #477e50;
+  --color-acento-2: #c65a34;
+
+  /* --- Colores de Texto --- */
+  --color-textos: #f0e9e6;
+
+  /* --- Fondos y Variantes Oscuras --- */
+  --color-dark-333: #333333;
+  --color-dark-1a: #1a1a1a;
+
+  /* --- Degrade Fondo (Valores individuales) --- */
+  --color-degrade-start: #20202f;
+  --color-degrade-end: #000000;
+
+  /* --- Bordes y Separadores --- */
+  --color-filete: #4d4d4d;
+
+  /* --- Otros Fondos Especiales --- */
+  --color-fondo-home: #e7e6e6;
+  --color-fondo-chatbot: #ebefee;
+}
+
+/* --- Clases manuales de respaldo para las fuentes --- */
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-roboto-slab {
+  font-family: 'Roboto Slab', serif;
+}

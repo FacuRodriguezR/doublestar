@@ -1,0 +1,143 @@
+<div class="w-full max-w-4xl mx-auto px-4 -mt-8 relative z-30">
+    <div
+        class="bg-acento-1 p-3 md:p-4 rounded-2xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+
+        <div class="text-white font-montserrat px-2 text-center sm:text-left shrink-0">
+            <p class="text-lg md:text-xl font-bold tracking-tight leading-tight">Encontrá</p>
+            <p class="text-lg md:text-xl font-bold tracking-tight leading-none">tu neumático</p>
+        </div>
+
+        <div class="flex flex-1 flex-row items-center gap-3 w-full">
+
+            <button (click)="toggleExpand()"
+                class="flex-1 bg-white hover:bg-neutral-50 text-neutral-800 font-semibold px-4 py-3 rounded-xl flex items-center justify-between shadow-sm transition-all duration-200 group">
+                <div class="flex items-center gap-2.5">
+                    <img src="/assets/images/icons/tire-dbs.svg" alt="neumático" width="30px">
+                    <span class="text-sm md:text-base font-bold">Medidas</span>
+                </div>
+                <svg class="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" fill="none"
+                    stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- <button
+                class="flex-1 bg-white hover:bg-neutral-50 text-neutral-800 font-semibold px-4 py-3 rounded-xl flex items-center justify-between shadow-sm transition-all duration-200 group">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-neutral-700" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M5 10l1-2h12l1 2m-14 0h16v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6zM7 14h.01M17 14h.01" />
+                    </svg>
+                    <span class="text-sm md:text-base font-bold">Vehículo</span>
+                </div>
+                <svg class="w-4 h-4 text-neutral-400 group-hover:translate-x-0.5 transition-transform" fill="none"
+                    stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button> -->
+
+        </div>
+    </div>
+
+    @if (isExpanded()) {
+    <div
+        class="absolute left-4 right-4 mt-2 bg-white rounded-2xl p-5 shadow-2xl border border-neutral-100 z-40 animate-in fade-in slide-in-from-top-2 duration-200">
+        <div class="grid grid-cols-3 gap-4">
+            <div class="flex flex-col">
+                <label
+                    class="text-[10px] uppercase font-black text-neutral-400 mb-1 tracking-widest text-center">Ancho</label>
+                <select name="width" [(ngModel)]="searchCriteria.width" (change)="onAnchoChange()"
+                    class="w-full bg-transparent border-b-2 border-neutral-200 focus:border-acento-2 outline-none pb-1 text-center text-neutral-800 font-black text-lg cursor-pointer">
+                    <option value="" disabled selected>---</option>
+                    @for (ancho of listaAnchos(); track ancho) {
+                    <option [value]="ancho">{{ ancho }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="flex flex-col border-x border-neutral-100 px-2">
+                <label
+                    class="text-[10px] uppercase font-black text-neutral-400 mb-1 tracking-widest text-center">Perfil</label>
+                <select name="profile" [(ngModel)]="searchCriteria.profile" (change)="onPerfilChange()"
+                    [disabled]="!searchCriteria.width"
+                    class="w-full bg-transparent border-b-2 border-neutral-200 focus:border-acento-2 outline-none pb-1 text-center text-neutral-800 font-black text-lg cursor-pointer disabled:opacity-40">
+                    <option value="" disabled selected>---</option>
+                    @for (perfil of listaPerfiles(); track perfil) {
+                    <option [value]="perfil">{{ perfil }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="flex flex-col">
+                <label
+                    class="text-[10px] uppercase font-black text-neutral-400 mb-1 tracking-widest text-center">Rodado</label>
+                <select name="rim" [(ngModel)]="searchCriteria.rim" [disabled]="!searchCriteria.profile"
+                    class="w-full bg-transparent border-b-2 border-neutral-200 focus:border-acento-2 outline-none pb-1 text-center text-neutral-800 font-black text-lg cursor-pointer disabled:opacity-40">
+                    <option value="" disabled selected>---</option>
+                    @for (rodado of listaRodados(); track rodado) {
+                    <option [value]="rodado">R{{ rodado }}</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="flex gap-4 pt-4 items-center justify-end">
+            <button (click)="toggleExpand()"
+                class="text-neutral-400 font-bold text-xs px-4 py-2 hover:bg-neutral-50 rounded-lg transition-colors uppercase tracking-wider">
+                Cancelar
+            </button>
+            <button (click)="onSearch()"
+                [disabled]="!searchCriteria.width || !searchCriteria.profile || !searchCriteria.rim"
+                class="px-5 py-2.5 bg-acento-1 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-md transition-all uppercase tracking-wider disabled:opacity-50">
+                Buscar ahora
+            </button>
+        </div>
+    </div>
+    }
+</div>
+
+@if (hasSearched()) {
+<div class="w-full max-w-4xl mx-auto px-4 mt-6 animate-in slide-in-from-top-4 duration-400">
+    <div class="flex justify-between items-center mb-3 px-1">
+        <p class="text-neutral-400 text-xs font-bold uppercase tracking-widest">{{ filteredResults().length }} Modelos
+            Encontrados</p>
+        <span class="text-acento-2 font-black text-sm">{{ searchCriteria.width }}/{{ searchCriteria.profile }} R{{
+            searchCriteria.rim }}</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-3">
+        @for (tire of filteredResults(); track tire.modelo) {
+        <div
+            class="group bg-white p-4 rounded-2xl shadow-sm border border-neutral-100 flex items-center gap-4 hover:border-acento-1 hover:shadow-md transition-all duration-300">
+            <div
+                class="w-16 h-16 bg-neutral-50 rounded-xl overflow-hidden flex-shrink-0 p-1 group-hover:bg-neutral-100 transition-colors">
+                <img [src]="tire.image" [alt]="tire.modelo"
+                    class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110">
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-0.5">
+                    <h3 class="font-bold text-neutral-800 text-base truncate leading-tight">{{ tire.modelo }}</h3>
+                    <span
+                        class="px-1.5 py-0.5 bg-neutral-800 text-white text-[8px] font-black rounded-md uppercase shrink-0">{{
+                        tire.feature }}</span>
+                </div>
+                <p class="text-xs text-neutral-400 truncate capitalize">{{ tire.category }} {{ tire.subcategoty ? '• ' +
+                    tire.subcategoty : '' }}</p>
+            </div>
+            <button (click)="verDetalle(tire)"
+                class="w-9 h-9 bg-neutral-50 rounded-full flex items-center justify-center text-neutral-400 group-hover:bg-acento-1 group-hover:text-white transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+        } @empty {
+        <div class="col-span-full bg-white border border-neutral-100 rounded-2xl p-8 text-center shadow-sm">
+            <h4 class="text-neutral-800 font-bold mb-1">Sin coincidencias exactas</h4>
+            <p class="text-neutral-400 text-xs">No encontramos este tamaño en el catálogo.</p>
+        </div>
+        }
+    </div>
+</div>
+}
