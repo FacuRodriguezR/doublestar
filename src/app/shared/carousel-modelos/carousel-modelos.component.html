@@ -1,36 +1,62 @@
 <div class="w-full py-12 bg-[#EBEBEB]">
     <div class="max-w-[1200px] mx-auto px-4">
 
+        <!-- Título centrado -->
         <h2 class="text-center text-4xl md:text-5xl font-bold text-[#C75F40] mb-12 font-roboto-slab">
             Productos destacados
         </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Contenedor relativo para posicionar los botones sobre el carrusel -->
+        <div class="relative w-full group">
 
-            @for (producto of productos; track $index) {
-            <a [routerLink]="producto.routerPath"
-                class="block bg-[#F4F4F4] border border-gray-300 rounded-xl p-6 relative group hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <!-- Botón Izquierdo -->
+            <button (click)="scrollLeft(carousel)"
+                class="absolute left-0 -ml-4 md:-ml-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                    stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
 
-                <div class="flex justify-between items-center mb-6 z-20 relative">
-                    <h3 class="text-3xl font-bold text-gray-800 tracking-tight">
-                        {{ producto.title }}
-                    </h3>
+            <!-- Contenedor del carrusel -->
+            <div #carousel
+                class="flex overflow-x-auto gap-8 pt-2 pb-8 px-2 snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 
-                    <span class="px-3 py-1 text-sm font-bold text-white rounded-md"
-                        [class.bg-[#CB5D36]]="producto.tag === 'TBR'" [class.bg-[#498654]]="producto.tag === 'PCR'">
-                        {{ producto.tag }}
-                    </span>
-                </div>
+                @for (producto of productos; track $index) {
+                <a [routerLink]="producto.routerPath"
+                    class="shrink-0 snap-start w-full md:w-[calc((100%-4rem)/3)] block bg-[#F4F4F4] border border-gray-300 rounded-xl p-6 relative hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group/card">
 
-                <div class="relative w-full aspect-square flex flex-col justify-end items-center z-10">
-                    <img [src]="producto.image" [alt]="producto.title"
-                        class="object-contain h-[90%] w-auto z-10 drop-shadow-2xl transition-transform duration-300 group-hover:scale-105">
+                    <div class="flex justify-between items-center mb-6 z-20 relative">
+                        <h3 class="text-3xl font-bold text-gray-800 tracking-tight">
+                            {{ producto.title }}
+                        </h3>
 
-                    <div class="absolute bottom-0 w-2/3 h-6 bg-black/40 blur-xl rounded-[100%] z-0"></div>
-                </div>
+                        <span class="px-3 py-1 text-sm font-bold text-white rounded-md"
+                            [class.bg-[#CB5D36]]="producto.tag === 'TBR'" [class.bg-[#498654]]="producto.tag === 'PCR'">
+                            {{ producto.tag }}
+                        </span>
+                    </div>
 
-            </a>
-            }
+                    <div class="relative w-full aspect-square flex flex-col justify-end items-center z-10">
+                        <img [src]="producto.image" [alt]="producto.title"
+                            class="object-contain h-[90%] w-auto z-10 drop-shadow-2xl transition-transform duration-300 group-hover/card:scale-105">
+
+                        <div class="absolute bottom-0 w-2/3 h-6 bg-black/40 blur-xl rounded-[100%] z-0"></div>
+                    </div>
+
+                </a>
+                }
+
+            </div>
+
+            <!-- Botón Derecho -->
+            <button (click)="scrollRight(carousel)"
+                class="absolute right-0 -mr-4 md:-mr-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+                    stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
 
         </div>
     </div>

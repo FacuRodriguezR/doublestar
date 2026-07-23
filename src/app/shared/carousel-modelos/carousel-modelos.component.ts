@@ -41,6 +41,16 @@ export class CarouselModelos {
     }
   ];
 
+  scrollLeft(element: HTMLElement): void {
+    // Desplaza el ancho aproximado de una tarjeta + el gap
+    element.scrollBy({ left: -350, behavior: 'smooth' });
+  }
+
+  // Mueve el carrusel hacia la derecha
+  scrollRight(element: HTMLElement): void {
+    element.scrollBy({ left: 350, behavior: 'smooth' });
+  }
+
   // Lógica del carrusel corregida apuntando a "productos"
   next() {
     this.currentIndex.update(index =>
