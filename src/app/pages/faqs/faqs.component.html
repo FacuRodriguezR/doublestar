@@ -1,1 +1,94 @@
-<p>faqs works!</p>,
+<div class="max-w-7xl mx-auto px-4 py-10 font-montserrat min-h-screen text-[var(--color-textos)]">
+    <h1
+        class="text-4xl md:text-5xl mt-10 font-black uppercase text-[var(--color-acento-2)] mb-10 tracking-tight font-roboto-slab">
+        Preguntas Frecuentes
+    </h1>
+
+    @for (cat of categorias(); track cat) {
+    <section class="mb-12">
+        <h2
+            class="text-xl font-bold uppercase tracking-wider text-[var(--color-textos)] mb-6 pb-2 border-b border-[var(--color-filete)]">
+            {{ cat }}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @for (faq of getFaqsPorCategoria(cat); track faq.id) {
+            <button (click)="openDialog(faq)"
+                class="group relative flex items-center p-6 bg-[var(--color-dark-1a)] border border-[var(--color-filete)] rounded-xl text-left
+                     transition-all duration-300 hover:shadow-xl hover:border-[var(--color-acento-2)] hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[var(--color-acento-2)]">
+
+                <!-- Contenedor Icono -->
+                <div
+                    class="shrink-0 w-[60px] h-[60px] bg-[var(--color-dark-333)] rounded-lg flex items-center justify-center mr-5 transition-colors group-hover:bg-[var(--color-acento-1)]/20">
+                    <img [src]="faq.icono"
+                        class="w-[30px] h-[30px] opacity-80 group-hover:opacity-100 transition-opacity brightness-200"
+                        alt="">
+                </div>
+
+                <div class="flex-1 pr-6">
+                    <h3 class="text-lg font-semibold text-[var(--color-textos)] leading-tight group-hover:text-white">
+                        {{ faq.titulo }}
+                    </h3>
+                </div>
+
+                <!-- Flecha SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="absolute right-6 w-6 h-6 text-[var(--color-filete)] transition-all group-hover:text-[var(--color-acento-2)] group-hover:translate-x-1"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+            }
+        </div>
+    </section>
+    }
+</div>
+
+<!-- Modal Custom -->
+@if (isModalOpen()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 font-montserrat">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" (click)="closeDialog()"></div>
+
+    <!-- Contenedor del Modal -->
+    <div
+        class="relative bg-[var(--color-dark-1a)] border border-[var(--color-filete)] w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+
+        <!-- Header -->
+        <div class="flex justify-between items-start p-8 pb-4 border-b border-[var(--color-filete)]/30">
+            <h2 class="text-2xl font-black text-[var(--color-acento-2)] uppercase leading-tight font-roboto-slab">
+                {{ selectedFaq()?.titulo }}
+            </h2>
+            <button (click)="closeDialog()"
+                class="text-[var(--color-filete)] hover:text-[var(--color-acento-2)] transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="px-8 py-6 max-h-[60vh] overflow-y-auto">
+            <span
+                class="inline-block bg-[var(--color-acento-1)]/20 text-[var(--color-acento-1)] border border-[var(--color-acento-1)]/40 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest mb-6">
+                {{ selectedFaq()?.categoria }}
+            </span>
+
+            <div [innerHTML]="selectedFaq()?.respuesta" class="text-[var(--color-textos)] leading-relaxed text-lg
+                      [&_b]:text-white [&_strong]:text-white [&_strong]:font-bold 
+                      [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:my-4 
+                      [&_li]:mb-3 [&_li::marker]:text-[var(--color-acento-2)]">
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="p-6 bg-[var(--color-dark-333)] flex justify-end border-t border-[var(--color-filete)]">
+            <button (click)="closeDialog()"
+                class="bg-[var(--color-acento-2)] hover:bg-[var(--color-acento-1)] text-white px-10 py-3 rounded-xl font-bold uppercase tracking-widest transition-colors shadow-lg active:scale-95">
+                Entendido
+            </button>
+        </div>
+    </div>
+</div>
+}

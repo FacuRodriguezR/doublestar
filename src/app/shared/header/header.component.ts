@@ -1,11 +1,14 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { ContactComponent } from '../../pages/contact/contact.component';
+import { AboutComponent } from '../../pages/about/about.component';
+import { ModelsComponent } from '../../pages/models/models.component';
 
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [RouterLink, ContactComponent, AboutComponent, ModelsComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

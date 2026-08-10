@@ -1,17 +1,17 @@
 <div class="w-full py-12 bg-[#EBEBEB]">
-    <div class="max-w-[1200px] mx-auto px-4">
+    <!-- 1. Aumentamos el padding a px-12 en móviles y px-16 en pantallas medianas -->
+    <div class="max-w-[1200px] mx-auto px-12 md:px-16">
 
-        <!-- Título centrado -->
         <h2 class="text-center text-4xl md:text-5xl font-bold text-[#C75F40] mb-12 font-roboto-slab">
             Productos destacados
         </h2>
 
-        <!-- Contenedor relativo para posicionar los botones sobre el carrusel -->
         <div class="relative w-full group">
 
             <!-- Botón Izquierdo -->
+            <!-- 2. Aumentamos la distancia a -left-10 en móviles y -left-14 en pantallas medianas -->
             <button (click)="scrollLeft(carousel)"
-                class="absolute left-0 -ml-4 md:-ml-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
+                class="absolute -left-10 md:-left-14 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                     stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -50,8 +50,9 @@
             </div>
 
             <!-- Botón Derecho -->
+            <!-- Mismas distancias que el botón izquierdo (-right-10 y -right-14) -->
             <button (click)="scrollRight(carousel)"
-                class="absolute right-0 -mr-4 md:-mr-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
+                class="absolute -right-10 md:-right-14 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white border border-gray-300 text-gray-600 hover:bg-[#C75F40] hover:text-white hover:border-[#C75F40] transition-colors duration-300 shadow-md">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                     stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
