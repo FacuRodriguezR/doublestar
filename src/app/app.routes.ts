@@ -19,6 +19,10 @@ export const routes: Routes = [
         component: ModelComponent
     },
     {
+        path: 'models',
+        component: ModelsComponent
+    },
+    {
         path: 'models/:categoria',
         component: ModelsComponent
     },

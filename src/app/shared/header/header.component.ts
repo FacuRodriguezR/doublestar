@@ -41,6 +41,7 @@ export class HeaderComponent {
     this.lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
   }
 
+
   toggleMobileMenu() {
     this.isMobileMenuOpen.update(value => !value);
   }
