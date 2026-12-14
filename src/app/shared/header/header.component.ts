@@ -1,19 +1,18 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { ContactComponent } from '../../pages/contact/contact.component';
-import { AboutComponent } from '../../pages/about/about.component';
-import { ModelsComponent } from '../../pages/models/models.component';
+import { whatsappUrl } from '../../config/site.config';
 
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, ContactComponent, AboutComponent, ModelsComponent],
+  imports: [RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+  readonly whatsapp = whatsappUrl();
   isMobileMenuOpen = signal(false);
   isScrolled = signal(false);
   private lastScrollTop = 0;

@@ -1,54 +1,65 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
-import { ModelComponent } from './pages/models/model/model.component';
-import { ModelsComponent } from './pages/models/models.component';
-import { FaqsComponent } from './pages/faqs/faqs.component';
-import { AboutComponent } from './pages/about/about.component';
-import { ContactComponent } from './pages/contact/contact.component';
-import { GarantiaKmComponent } from './pages/garantia-km/garantia-km.component';
-import { GarantiaSatisComponent } from './pages/garantia-satis/garantia-satis.component';
-import { PorqueDoublestarComponent } from './pages/porque-doublestar/porque-doublestar.component';
 
+// Cada página se carga bajo demanda (lazy loading) para achicar el bundle inicial.
 export const routes: Routes = [
     {
         path: 'home',
-        component: HomeComponent
+        loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent)
     },
     {
         path: 'models/:categoria/model/:id',
-        component: ModelComponent
+        loadComponent: () => import('./pages/models/model/model.component').then((m) => m.ModelComponent)
     },
     {
         path: 'models',
-        component: ModelsComponent
+        loadComponent: () => import('./pages/models/models.component').then((m) => m.ModelsComponent)
     },
     {
         path: 'models/:categoria',
-        component: ModelsComponent
+        loadComponent: () => import('./pages/models/models.component').then((m) => m.ModelsComponent)
     },
     {
         path: 'faqs',
-        component: FaqsComponent
+        loadComponent: () => import('./pages/faqs/faqs.component').then((m) => m.FaqsComponent)
     },
     {
         path: 'about',
-        component: AboutComponent
+        loadComponent: () => import('./pages/about/about.component').then((m) => m.AboutComponent)
     },
     {
         path: 'contact',
-        component: ContactComponent
+        loadComponent: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent)
     },
     {
         path: 'garantiaporkilometraje',
-        component: GarantiaKmComponent
+        loadComponent: () =>
+            import('./pages/garantia-km/garantia-km.component').then((m) => m.GarantiaKmComponent)
     },
     {
         path: 'garantiadesatisfaccion',
-        component: GarantiaSatisComponent
+        loadComponent: () =>
+            import('./pages/garantia-satis/garantia-satis.component').then((m) => m.GarantiaSatisComponent)
     },
     {
         path: 'porqueDoublestar',
-        component: PorqueDoublestarComponent
+        loadComponent: () =>
+            import('./pages/porque-doublestar/porque-doublestar.component').then(
+                (m) => m.PorqueDoublestarComponent
+            )
+    },
+    {
+        path: 'privacidad',
+        loadComponent: () =>
+            import('./pages/privacidad/privacidad.component').then((m) => m.PrivacidadComponent)
+    },
+    {
+        path: 'cookies',
+        loadComponent: () => import('./pages/cookies/cookies.component').then((m) => m.CookiesComponent)
+    },
+    {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'home'
     },
     {
         path: '**',

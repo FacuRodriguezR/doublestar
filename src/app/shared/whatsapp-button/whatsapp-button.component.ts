@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { whatsappUrl } from '../../config/site.config';
 
 @Component({
   selector: 'app-whatsapp-button',
@@ -7,4 +8,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './whatsapp-button.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WhatsappButtonComponent { }
+export class WhatsappButtonComponent {
+  readonly whatsapp = whatsappUrl();
+}

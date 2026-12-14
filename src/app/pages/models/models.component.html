@@ -64,7 +64,7 @@
     <!-- GRILLA DE MODELOS -->
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-10">
         @for (model of modelos; track $index) {
-        <div class="group cursor-pointer flex flex-col h-full" [routerLink]="['model', model.modelo]">
+        <div class="group cursor-pointer flex flex-col h-full" [routerLink]="['model', slug(model.modelo)]">
 
             <!-- CAJA DE IMAGEN -->
             <div

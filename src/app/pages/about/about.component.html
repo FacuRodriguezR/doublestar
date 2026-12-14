@@ -1,1 +1,100 @@
-<p>about works!</p>,
+<div class="font-montserrat text-textos">
+
+    <!-- HERO -->
+    <section class="relative w-full h-[320px] md:h-[440px] overflow-hidden">
+        <img src="assets/images/carousel/fabrica.jpeg" alt="Planta de fabricación de neumáticos Doublestar"
+            class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent"></div>
+        <div class="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col justify-center">
+            <span class="text-acento-2 font-bold uppercase tracking-[0.3em] text-xs mb-4">Nosotros</span>
+            <h1 class="font-roboto-slab text-4xl md:text-6xl font-bold leading-tight max-w-2xl">
+                Más de un siglo haciendo <span class="text-acento-2">neumáticos</span>.
+            </h1>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-6 py-16 space-y-20">
+
+        <!-- LA MARCA -->
+        <section class="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="font-roboto-slab text-3xl md:text-4xl font-bold mb-6">La marca <span class="text-acento-2">Doublestar</span></h2>
+                <div class="space-y-4 text-textos/80 leading-relaxed text-lg">
+                    <p>
+                        Doublestar es un fabricante de neumáticos con origen en Qingdao, China, y una historia que
+                        comienza en <strong class="text-textos">1921</strong>. A lo largo de más de cien años pasó de
+                        la producción artesanal a convertirse en un referente de la fabricación automatizada.
+                    </p>
+                    <p>
+                        Su planta inteligente, desarrollada bajo el concepto de <strong class="text-textos">Industria 4.0</strong>,
+                        integra robótica, trazabilidad digital y control de calidad automatizado en cada etapa del
+                        proceso, desde la mezcla del compuesto hasta el neumático terminado.
+                    </p>
+                    <p>
+                        Hoy la marca ofrece líneas completas para auto, camioneta, utilitario y camión, pensadas para
+                        combinar seguridad, rendimiento y durabilidad.
+                    </p>
+                </div>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-4">
+                <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                    <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Desde</dt>
+                    <dd class="text-4xl font-black text-acento-2">1921</dd>
+                </div>
+                <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                    <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Origen</dt>
+                    <dd class="text-2xl font-black">Qingdao, China</dd>
+                </div>
+                <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                    <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Fabricación</dt>
+                    <dd class="text-2xl font-black">Industria 4.0</dd>
+                </div>
+                <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                    <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Líneas</dt>
+                    <dd class="text-2xl font-black">Auto · SUV · Van · Camión</dd>
+                </div>
+            </dl>
+        </section>
+
+        <!-- EL IMPORTADOR -->
+        <section class="bg-white/5 border border-filete/30 rounded-[2rem] p-8 md:p-12 grid md:grid-cols-[auto_1fr] gap-10 items-center">
+            <img src="assets/images/icons/logo-guerrini.svg" alt="Guerrini Neumáticos" class="h-14 md:h-20 object-contain mx-auto" />
+            <div>
+                <h2 class="font-roboto-slab text-3xl font-bold mb-4">Importador oficial en Argentina</h2>
+                <p class="text-textos/80 leading-relaxed text-lg mb-4">
+                    Los neumáticos Doublestar llegan al país de la mano de <strong class="text-textos">{{ importador }}</strong>,
+                    con base en {{ ubicacion }}. Como importador oficial, se encarga de la selección de la gama para el
+                    mercado argentino, la distribución a través de su red comercial y el respaldo de garantía.
+                </p>
+                <p class="text-textos/80 leading-relaxed text-lg">
+                    Comprar un Doublestar importado oficialmente significa contar con atención local, stock en el país
+                    y garantía válida en Argentina.
+                </p>
+            </div>
+        </section>
+
+        <!-- VALORES -->
+        <section>
+            <h2 class="font-roboto-slab text-3xl md:text-4xl font-bold mb-10 text-center">Lo que nos mueve</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                @for (valor of valores; track valor.titulo) {
+                <article class="bg-dark-1a border border-filete/40 rounded-2xl p-8 hover:border-acento-2/60 transition-colors">
+                    <span class="block w-10 h-1 bg-acento-2 mb-6"></span>
+                    <h3 class="text-xl font-black uppercase tracking-wide mb-3">{{ valor.titulo }}</h3>
+                    <p class="text-textos/70 leading-relaxed">{{ valor.texto }}</p>
+                </article>
+                }
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="text-center">
+            <h2 class="font-roboto-slab text-2xl md:text-3xl font-bold mb-6">Encontrá el neumático para tu vehículo</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a routerLink="/models/auto" class="bg-acento-2 hover:bg-[#a64d32] text-white font-bold uppercase tracking-wider px-8 py-3 rounded-xl transition-colors">Ver modelos</a>
+                <a routerLink="/contact" class="border border-textos/40 hover:border-acento-2 hover:text-acento-2 font-bold uppercase tracking-wider px-8 py-3 rounded-xl transition-colors">Contactanos</a>
+            </div>
+        </section>
+    </div>
+</div>

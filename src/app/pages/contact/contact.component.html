@@ -3,11 +3,11 @@
 
         <!-- Encabezado -->
         <div class="text-center mb-12">
-            <h2 class="text-4xl md:text-5xl font-bold text-[#C75F40] mb-4 font-roboto-slab">
-                Ponte en contacto
-            </h2>
+            <h1 class="text-4xl md:text-5xl font-bold text-[#C75F40] mb-4 font-roboto-slab">
+                Contactanos
+            </h1>
             <p class="text-gray-600 max-w-2xl mx-auto text-lg">
-                ¿Tienes alguna duda o consulta? Escríbenos y nuestro equipo te responderá lo antes posible.
+                ¿Tenés alguna duda o consulta? Escribinos y nuestro equipo te va a responder lo antes posible.
             </p>
         </div>
 
@@ -17,16 +17,16 @@
             <!-- Columna Izquierda: Información de Contacto -->
             <div class="bg-[#C75F40] text-white p-10 lg:w-1/3 flex flex-col justify-center space-y-8">
                 <div>
-                    <h3 class="text-2xl font-bold mb-6">Información</h3>
-                    <p class="text-white/80 mb-8">
-                        Estamos aquí para ayudarte. Contáctanos por cualquiera de estos medios.
+                    <h2 class="text-2xl font-bold mb-4">Información</h2>
+                    <p class="text-white/80">
+                        Atención del importador oficial, {{ site.importador }}.
                     </p>
                 </div>
 
-                <div class="space-y-6">
-                    <div class="flex items-start space-x-4">
+                <ul class="space-y-6">
+                    <li class="flex items-start space-x-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 shrink-0 text-white/80" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
+                            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -34,100 +34,198 @@
                         </svg>
                         <div>
                             <p class="font-semibold">Ubicación</p>
-                            <p class="text-white/80 text-sm">Av. Principal 123, Ciudad</p>
+                            <p class="text-white/80 text-sm">
+                                @if (site.direccion) { {{ site.direccion }}<br> }
+                                {{ site.ubicacion.ciudad }}, {{ site.ubicacion.provincia }}, {{ site.ubicacion.pais }}
+                            </p>
                         </div>
-                    </div>
+                    </li>
 
-                    <div class="flex items-start space-x-4">
+                    @if (site.telefono) {
+                    <li class="flex items-start space-x-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 shrink-0 text-white/80" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
+                            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <!-- Celular -->
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
                         </svg>
                         <div>
                             <p class="font-semibold">Teléfono</p>
-                            <p class="text-white/80 text-sm">+54 9 123 456 7890</p>
+                            <a [href]="site.telefonoHref" class="text-white/80 text-sm hover:text-white">
+                                {{ site.telefono }}{{ site.telefonoOpcion ? ', opción ' + site.telefonoOpcion : '' }}
+                            </a>
                         </div>
-                    </div>
+                    </li>
+                    }
 
-                    <div class="flex items-start space-x-4">
+                    <li class="flex items-start space-x-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"
+                            class="h-6 w-6 mt-1 shrink-0 text-white/80" aria-hidden="true">
+                            <path
+                                d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556M7.994 14.52a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
+                        </svg>
+                        <div>
+                            <p class="font-semibold">WhatsApp</p>
+                            <a [href]="whatsapp" target="_blank" rel="noopener" class="text-white/80 text-sm hover:text-white">
+                                Escribinos por WhatsApp
+                            </a>
+                        </div>
+                    </li>
+
+                    @if (site.email) {
+                    <li class="flex items-start space-x-4">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 shrink-0 text-white/80" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
+                            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                         <div>
                             <p class="font-semibold">Email</p>
-                            <p class="text-white/80 text-sm">contacto&#64;tuempresa.com</p>
+                            <a [href]="'mailto:' + site.email" class="text-white/80 text-sm hover:text-white break-all">{{ site.email }}</a>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                    }
+
+                    @if (site.horario) {
+                    <li class="flex items-start space-x-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mt-1 shrink-0 text-white/80" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div>
+                            <p class="font-semibold">Horario</p>
+                            <p class="text-white/80 text-sm">{{ site.horario }}</p>
+                        </div>
+                    </li>
+                    }
+                </ul>
             </div>
 
             <!-- Columna Derecha: Formulario -->
             <div class="p-10 lg:w-2/3">
-                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                @if (estado() === 'ok') {
+                <div class="h-full flex flex-col items-center justify-center text-center py-12" role="status">
+                    <div class="w-16 h-16 rounded-full bg-acento-1/15 text-acento-1 flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">¡Gracias por tu consulta!</h2>
+                    <p class="text-gray-600 mb-8 max-w-md">Te enviamos un correo de confirmación. Un asesor se va a comunicar con vos a la brevedad.</p>
+                    <button type="button" (click)="nuevaConsulta()"
+                        class="px-8 py-3 border border-[#C75F40] text-[#C75F40] font-bold rounded-lg hover:bg-[#C75F40] hover:text-white transition-colors">
+                        Enviar otra consulta
+                    </button>
+                </div>
+                } @else {
+                <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6" novalidate>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Nombre -->
                         <div class="flex flex-col">
-                            <label for="name" class="text-sm font-semibold text-gray-700 mb-2">Nombre completo</label>
-                            <input type="text" id="name" formControlName="name"
-                                [class.border-red-500]="isInvalid('name')"
-                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9]"
+                            <label for="nombreApellido" class="text-sm font-semibold text-gray-700 mb-2">Nombre y apellido *</label>
+                            <input type="text" id="nombreApellido" formControlName="nombreApellido" autocomplete="name"
+                                [class.border-red-500]="isInvalid('nombreApellido')"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800"
                                 placeholder="Ej: Juan Pérez">
-                            @if (isInvalid('name')) {
-                            <span class="text-red-500 text-xs mt-1">El nombre es requerido y debe ser válido.</span>
+                            @if (isInvalid('nombreApellido')) {
+                            <span class="text-red-500 text-xs mt-1">Ingresá tu nombre y apellido.</span>
                             }
                         </div>
 
                         <!-- Email -->
                         <div class="flex flex-col">
-                            <label for="email" class="text-sm font-semibold text-gray-700 mb-2">Correo
-                                electrónico</label>
-                            <input type="email" id="email" formControlName="email"
+                            <label for="email" class="text-sm font-semibold text-gray-700 mb-2">Correo electrónico *</label>
+                            <input type="email" id="email" formControlName="email" autocomplete="email"
                                 [class.border-red-500]="isInvalid('email')"
-                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9]"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800"
                                 placeholder="Ej: juan@correo.com">
                             @if (isInvalid('email')) {
-                            <span class="text-red-500 text-xs mt-1">Ingresa un correo electrónico válido.</span>
+                            <span class="text-red-500 text-xs mt-1">Ingresá un correo electrónico válido.</span>
+                            }
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="flex flex-col">
+                            <label for="telefono" class="text-sm font-semibold text-gray-700 mb-2">Teléfono *</label>
+                            <input type="tel" id="telefono" formControlName="telefono" autocomplete="tel"
+                                [class.border-red-500]="isInvalid('telefono')"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800"
+                                placeholder="Ej: 261 555 1234">
+                            @if (isInvalid('telefono')) {
+                            <span class="text-red-500 text-xs mt-1">Ingresá un teléfono válido.</span>
+                            }
+                        </div>
+
+                        <!-- Empresa -->
+                        <div class="flex flex-col">
+                            <label for="empresa" class="text-sm font-semibold text-gray-700 mb-2">Empresa <span class="font-normal text-gray-400">(opcional)</span></label>
+                            <input type="text" id="empresa" formControlName="empresa" autocomplete="organization"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800"
+                                placeholder="Ej: Gomería Los Andes">
+                        </div>
+
+                        <!-- Provincia / Ciudad -->
+                        <div class="flex flex-col">
+                            <label for="provinciaCiudad" class="text-sm font-semibold text-gray-700 mb-2">Provincia y ciudad *</label>
+                            <input type="text" id="provinciaCiudad" formControlName="provinciaCiudad" autocomplete="address-level2"
+                                [class.border-red-500]="isInvalid('provinciaCiudad')"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800"
+                                placeholder="Ej: Mendoza, Godoy Cruz">
+                            @if (isInvalid('provinciaCiudad')) {
+                            <span class="text-red-500 text-xs mt-1">Indicá tu provincia y ciudad.</span>
+                            }
+                        </div>
+
+                        <!-- Motivo -->
+                        <div class="flex flex-col">
+                            <label for="motivoConsulta" class="text-sm font-semibold text-gray-700 mb-2">Motivo de la consulta *</label>
+                            <select id="motivoConsulta" formControlName="motivoConsulta"
+                                [class.border-red-500]="isInvalid('motivoConsulta')"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] text-gray-800">
+                                <option value="" disabled>Seleccioná una opción</option>
+                                @for (m of motivos; track m) {
+                                <option [value]="m">{{ m }}</option>
+                                }
+                            </select>
+                            @if (isInvalid('motivoConsulta')) {
+                            <span class="text-red-500 text-xs mt-1">Elegí el motivo de tu consulta.</span>
                             }
                         </div>
                     </div>
 
-                    <!-- Asunto -->
-                    <div class="flex flex-col">
-                        <label for="subject" class="text-sm font-semibold text-gray-700 mb-2">Asunto</label>
-                        <input type="text" id="subject" formControlName="subject"
-                            [class.border-red-500]="isInvalid('subject')"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9]"
-                            placeholder="¿En qué podemos ayudarte?">
-                        @if (isInvalid('subject')) {
-                        <span class="text-red-500 text-xs mt-1">El asunto es requerido.</span>
-                        }
-                    </div>
-
                     <!-- Mensaje -->
                     <div class="flex flex-col">
-                        <label for="message" class="text-sm font-semibold text-gray-700 mb-2">Mensaje</label>
-                        <textarea id="message" rows="5" formControlName="message"
-                            [class.border-red-500]="isInvalid('message')"
-                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] resize-none"
-                            placeholder="Escribe tu mensaje aquí..."></textarea>
-                        @if (isInvalid('message')) {
-                        <span class="text-red-500 text-xs mt-1">El mensaje es requerido (mínimo 10 caracteres).</span>
+                        <label for="mensaje" class="text-sm font-semibold text-gray-700 mb-2">Mensaje *</label>
+                        <textarea id="mensaje" rows="5" formControlName="mensaje"
+                            [class.border-red-500]="isInvalid('mensaje')"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#C75F40] focus:border-[#C75F40] outline-none transition-colors bg-[#F9F9F9] resize-none text-gray-800"
+                            placeholder="Contanos en qué podemos ayudarte. Si buscás una medida, indicala (ej: 205/55R16)."></textarea>
+                        @if (isInvalid('mensaje')) {
+                        <span class="text-red-500 text-xs mt-1">El mensaje debe tener al menos 10 caracteres.</span>
                         }
                     </div>
 
-                    <!-- Botón Enviar -->
-                    <div class="pt-4">
-                        <button type="submit"
-                            class="w-full md:w-auto px-8 py-3 bg-[#C75F40] text-white font-bold rounded-lg shadow-md hover:bg-[#a64d32] focus:ring-4 focus:ring-[#C75F40]/50 transition-all duration-300">
-                            Enviar mensaje
+                    @if (estado() === 'error') {
+                    <div class="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3" role="alert">
+                        No pudimos enviar tu consulta. Probá de nuevo en unos minutos o escribinos por
+                        <a [href]="whatsapp" target="_blank" rel="noopener" class="underline font-semibold">WhatsApp</a>.
+                    </div>
+                    }
+
+                    <!-- Enviar -->
+                    <div class="pt-2 flex flex-col md:flex-row md:items-center gap-4">
+                        <button type="submit" [disabled]="estado() === 'enviando'"
+                            class="w-full md:w-auto px-8 py-3 bg-[#C75F40] text-white font-bold rounded-lg shadow-md hover:bg-[#a64d32] focus:ring-4 focus:ring-[#C75F40]/50 transition-all duration-300 disabled:opacity-60 disabled:cursor-wait">
+                            @if (estado() === 'enviando') { Enviando... } @else { Enviar mensaje }
                         </button>
+                        <p class="text-xs text-gray-500">
+                            Al enviar aceptás nuestra <a routerLink="/privacidad" class="underline">política de privacidad</a>.
+                        </p>
                     </div>
 
                 </form>
+                }
             </div>
 
         </div>

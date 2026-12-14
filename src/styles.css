@@ -36,3 +36,11 @@
 .font-roboto-slab {
   font-family: 'Roboto Slab', serif;
 }
+
+/* --- Dato pendiente de confirmar (buscar "dato-pendiente" antes de publicar) --- */
+.dato-pendiente {
+  outline: 1px dashed var(--color-acento-2);
+  outline-offset: 2px;
+  color: var(--color-acento-2);
+  font-weight: 700;
+}

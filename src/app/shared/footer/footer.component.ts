@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from "@angular/router";
+import { RouterLink } from '@angular/router';
+import { SITE } from '../../config/site.config';
 
 @Component({
   selector: 'app-footer',
@@ -8,4 +9,8 @@ import { RouterLink } from "@angular/router";
   styleUrl: './footer.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FooterComponent { }
+export class FooterComponent {
+  readonly redes = SITE.redes;
+  readonly importador = SITE.importador;
+  readonly anio = new Date().getFullYear();
+}

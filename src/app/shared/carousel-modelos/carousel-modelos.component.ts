@@ -17,27 +17,27 @@ export class CarouselModelos {
   productos = [
     {
       title: 'DH03',
-      tag: 'TBR',
+      tag: 'PCR',
       image: 'assets/images/neumaticos/DH03/1-dh03-m.webp',
-      routerPath: '/productos/d902'
+      routerPath: '/models/auto/model/DH03'
     },
     {
       title: 'DSS02',
       tag: 'PCR',
       image: 'assets/images/neumaticos/DSS02/1-dss02-m.webp',
-      routerPath: '/productos/dss02'
+      routerPath: '/models/camioneta/model/DSS02'
     },
     {
       title: 'DH08',
       tag: 'PCR',
       image: 'assets/images/neumaticos/DH08/1-dh08-m.webp',
-      routerPath: '/productos/dh08'
+      routerPath: '/models/auto/model/DH08'
     },
     {
-      title: 'DH05',
-      tag: 'PCR',
-      image: 'assets/images/neumaticos/DH05/1-dh05-m.webp',
-      routerPath: '/productos/dh05'
+      title: 'DSR165',
+      tag: 'TBR',
+      image: 'assets/images/neumaticos/DSR165/1-dsr165-m.webp',
+      routerPath: '/models/camion/model/DSR165'
     }
   ];
 

@@ -2,12 +2,12 @@
     class="w-full bg-[#0d0f12] py-4 px-4 md:px-6 flex items-center justify-between font-sans selection:bg-orange-500 sticky top-0 z-50 shadow-md">
 
     <!-- Logo / Marca -->
-    <div routerLink="/home"
-        class="flex items-center bg-[#1a1d21] px-5 py-1 rounded-md border border-zinc-800/40 transform -skew-x-12 z-20">
+    <a routerLink="/home" aria-label="Doublestar - Inicio"
+        class="cursor-pointer flex items-center bg-[#1a1d21] px-5 py-1 rounded-md border border-zinc-800/40 transform -skew-x-12 z-20">
         <div class="transform skew-x-12 flex items-center tracking-wider italic font-black text-2xl">
-            <img src="assets/images/icons/doublestar.png" alt="Logo" width="150px">
+            <img src="assets/images/icons/doublestar.png" alt="Doublestar" width="150">
         </div>
-    </div>
+    </a>
 
     <!-- Navegación y Acciones -->
     <div class="flex items-center z-20">
@@ -27,11 +27,11 @@
 
                 <nav
                     class="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 px-2 md:px-6 text-zinc-400 font-medium text-lg w-full md:w-auto">
-                    <a routerLink="/models/auto"
+                    <a routerLink="/models/auto" (click)="isMobileMenuOpen.set(false)"
                         class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block border-b border-zinc-800/30 md:border-none pb-2 md:pb-0">Modelos</a>
-                    <a routerLink="about"
+                    <a routerLink="/about" (click)="isMobileMenuOpen.set(false)"
                         class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block border-b border-zinc-800/30 md:border-none pb-2 md:pb-0">Nosotros</a>
-                    <a routerLink="contact"
+                    <a routerLink="/contact" (click)="isMobileMenuOpen.set(false)"
                         class="hover:text-white transition-colors duration-200 py-1 md:py-0 w-full block">Contacto</a>
                 </nav>
 
@@ -60,12 +60,12 @@
                         </div>
                     </div>
 
-                    <a href="https://wa.me/tu-numero" target="_blank"
+                    <a [href]="whatsapp" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"
                         class="bg-[#c85a32] text-[#0d0f12] p-2 rounded-md hover:bg-[#b04f2b] transition-colors duration-200 flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-4 h-4 text-black"
-                            viewBox="0 0 16 16">
+                            viewBox="0 0 16 16" aria-hidden="true">
                             <path
-                                d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556m-3.56 10.219c-.134.272-.68.537-.993.57-.27.03-.618.057-1.192-.128-.276-.088-.61-.19-.974-.352-1.543-.687-2.532-2.26-2.609-2.362-.077-.102-.622-.826-.622-1.575 0-.749.393-1.118.534-1.267.141-.15.308-.188.411-.188.103 0 .207.001.297.006.09.004.212-.033.332.253.123.294.42 1.02.457 1.094.037.074.062.161.012.261-.05.1-.076.163-.153.253-.077.09-.161.2-.23.275-.078.077-.159.16-.068.316.091.155.405.67.868 1.082.597.53 1.101.694 1.256.772.155.077.245.066.336-.04.09-.107.393-.458.498-.614.106-.156.212-.131.356-.077.143.055.91.43 1.066.509.156.078.26.117.298.182.038.065.038.375-.096.647M1H2a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.5-.5z" />
+                                d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556M7.994 14.52a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232" />
                         </svg>
                     </a>
 

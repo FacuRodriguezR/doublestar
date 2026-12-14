@@ -5,36 +5,42 @@
 
             <!-- Columna 1: Logos y Redes Sociales -->
             <div class="flex flex-col items-center justify-center space-y-8 text-center">
-                <!-- Logo Principal (Reemplazar src con tu imagen) -->
-                <img src="assets/images/icons/doublestar.png" alt="Doublestar" class="h-15 object-contain mx-auto">
+                <a routerLink="/home" aria-label="Doublestar - Inicio">
+                    <img src="assets/images/icons/doublestar.png" alt="Doublestar" class="h-15 object-contain mx-auto">
+                </a>
 
-                <!-- Redes Sociales -->
+                <!-- Redes Sociales (se muestran solo las que tienen URL en site.config.ts) -->
+                @if (redes.facebook || redes.linkedin || redes.instagram) {
                 <div class="flex justify-center space-x-5">
-                    <!-- Facebook -->
-                    <a href="#"
+                    @if (redes.facebook) {
+                    <a [href]="redes.facebook" target="_blank" rel="noopener" aria-label="Facebook"
                         class="bg-[#cf5b31] hover:bg-[#b54f2a] transition-colors text-black w-10 h-10 flex items-center justify-center rounded-full">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
                         </svg>
                     </a>
-                    <!-- LinkedIn -->
-                    <a href="#"
+                    }
+                    @if (redes.linkedin) {
+                    <a [href]="redes.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"
                         class="bg-[#cf5b31] hover:bg-[#b54f2a] transition-colors text-black w-10 h-10 flex items-center justify-center rounded-full">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
                         </svg>
                     </a>
-                    <!-- Instagram -->
-                    <a href="#"
+                    }
+                    @if (redes.instagram) {
+                    <a [href]="redes.instagram" target="_blank" rel="noopener" aria-label="Instagram"
                         class="bg-[#cf5b31] hover:bg-[#b54f2a] transition-colors text-black w-10 h-10 flex items-center justify-center rounded-full">
-                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                             <path
                                 d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                         </svg>
                     </a>
+                    }
                 </div>
+                }
 
                 <!-- Importador Oficial -->
                 <div class="flex items-center justify-center space-x-3 pt-2">
@@ -45,31 +51,35 @@
             </div>
 
             <!-- Columna 2: Neumáticos -->
-            <div class="flex flex-col items-center md:items-start">
+            <nav aria-label="Neumáticos" class="flex flex-col items-center md:items-start">
                 <h3 class="font-bold text-white text-lg mb-4">Neumáticos</h3>
-                <ul class="space-y-2 text-gray-400 font-light">
-                    <li><a href="#" class="hover:text-white transition-colors">Auto</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">Pick-Up</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">SUV</a></li>
-                    <li><a href="#" class="hover:text-white transition-colors">Utilitario</a></li>
+                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
+                    <li><a routerLink="/models/auto" class="hover:text-white transition-colors">Auto</a></li>
+                    <li><a routerLink="/models/camioneta" class="hover:text-white transition-colors">Camioneta / SUV</a></li>
+                    <li><a routerLink="/models/utilitario" class="hover:text-white transition-colors">Utilitario</a></li>
+                    <li><a routerLink="/models/camion" class="hover:text-white transition-colors">Camión</a></li>
                 </ul>
-            </div>
+            </nav>
 
-            <!-- Columna 3: Quienes somos / Contacto -->
-            <div class="flex flex-col items-center md:items-start space-y-4">
-                <a href="#" class="font-bold text-white text-lg hover:text-gray-300 transition-colors">¿Quienes
-                    somos?</a>
-                <a href="#" class="font-bold text-white text-lg hover:text-gray-300 transition-colors">Contacto</a>
-            </div>
+            <!-- Columna 3: Empresa -->
+            <nav aria-label="Empresa" class="flex flex-col items-center md:items-start">
+                <h3 class="font-bold text-white text-lg mb-4">Doublestar</h3>
+                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
+                    <li><a routerLink="/about" class="hover:text-white transition-colors">¿Quiénes somos?</a></li>
+                    <li><a routerLink="/porqueDoublestar" class="hover:text-white transition-colors">¿Por qué Doublestar?</a></li>
+                    <li><a routerLink="/contact" class="hover:text-white transition-colors">Contacto</a></li>
+                </ul>
+            </nav>
 
             <!-- Columna 4: Asistencia -->
-            <div class="flex flex-col items-center md:items-start">
+            <nav aria-label="Asistencia" class="flex flex-col items-center md:items-start">
                 <h3 class="font-bold text-white text-lg mb-4">Asistencia</h3>
-                <ul class="space-y-2 text-gray-400 font-light">
-                    <li routerLink="/faqs" class="hover:text-white transition-colors cursor-pointer">FAQ</li>
-                    <li><a href="#" class="hover:text-white transition-colors">Promociones</a></li>
+                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
+                    <li><a routerLink="/faqs" class="hover:text-white transition-colors">Preguntas frecuentes</a></li>
+                    <li><a routerLink="/garantiaporkilometraje" class="hover:text-white transition-colors">Garantía por kilometraje</a></li>
+                    <li><a routerLink="/garantiadesatisfaccion" class="hover:text-white transition-colors">Garantía de satisfacción</a></li>
                 </ul>
-            </div>
+            </nav>
 
         </div>
     </div>
@@ -77,16 +87,16 @@
     <!-- Barra inferior 1: Políticas -->
     <div class="bg-[#242533] py-3 px-4 flex justify-center items-center text-center text-sm text-gray-400 font-light">
         <div class="space-x-1">
-            <a href="#" class="hover:text-white transition-colors">Política de Cookies</a>
+            <a routerLink="/cookies" class="hover:text-white transition-colors">Política de cookies</a>
             <span class="text-gray-500">|</span>
-            <a href="#" class="hover:text-white transition-colors">Política de privacidad</a>
+            <a routerLink="/privacidad" class="hover:text-white transition-colors">Política de privacidad</a>
             <span class="text-gray-500">|</span>
-            <a href="#" class="hover:text-white transition-colors">Garantías</a>
+            <a routerLink="/garantiaporkilometraje" class="hover:text-white transition-colors">Garantías</a>
         </div>
     </div>
 
     <!-- Barra inferior 2: Copyright -->
     <div class="bg-black py-3 px-4 flex justify-center items-center text-center text-xs text-gray-600">
-        <p>Doublestar 2026 &copy; Todos los derechos reservados.</p>
+        <p>Doublestar {{ anio }} &copy; Todos los derechos reservados. Importador oficial: {{ importador }}.</p>
     </div>
 </footer>

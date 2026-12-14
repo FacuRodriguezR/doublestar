@@ -1,4 +1,5 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject, OnInit } from '@angular/core';
+import { SeoService } from '../../services/seo.service';
 
 interface FAQ {
   id: number;
@@ -13,7 +14,9 @@ interface FAQ {
   standalone: true,
   templateUrl: './faqs.component.html',
 })
-export class FaqsComponent {
+export class FaqsComponent implements OnInit {
+  private seo = inject(SeoService);
+
   // Datos reactivos
   faqs = signal<FAQ[]>([
     {
@@ -60,6 +63,27 @@ export class FaqsComponent {
     },
     // ... tus otros datos
   ]);
+
+  ngOnInit(): void {
+    this.seo.updateSeoData({
+      title: 'Preguntas frecuentes | Neumáticos Doublestar',
+      description:
+        'Cómo leer el flanco, la antigüedad, la carga y el índice de velocidad de tus neumáticos. Respuestas a las dudas más comunes.',
+      path: '/faqs',
+      jsonLd: {
+        '@type': 'FAQPage',
+        mainEntity: this.faqs().map((f) => ({
+          '@type': 'Question',
+          name: f.titulo,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            // Texto plano: se quitan las etiquetas HTML de la respuesta
+            text: f.respuesta.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+          },
+        })),
+      },
+    });
+  }
 
   // UI State
   isModalOpen = signal(false);

@@ -1,1 +1,71 @@
-<p>porque-doublestar works!</p>,
+<div class="font-montserrat text-textos">
+
+    <!-- ENCABEZADO -->
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-12">
+        <span class="text-acento-2 font-bold uppercase tracking-[0.3em] text-xs">Por qué Doublestar</span>
+        <h1 class="font-roboto-slab text-4xl md:text-6xl font-bold leading-tight mt-4 max-w-3xl">
+            Seis razones para confiar en <span class="text-acento-2">Doublestar</span>.
+        </h1>
+    </section>
+
+    <!-- CIFRAS -->
+    @if (cifras().modelos) {
+    <section class="max-w-6xl mx-auto px-6 mb-16">
+        <dl class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Trayectoria</dt>
+                <dd class="text-4xl font-black text-acento-2">+100 <span class="text-base text-textos">años</span></dd>
+            </div>
+            <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Modelos en Argentina</dt>
+                <dd class="text-4xl font-black text-acento-2">{{ cifras().modelos }}</dd>
+            </div>
+            <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Medidas disponibles</dt>
+                <dd class="text-4xl font-black text-acento-2">{{ cifras().medidas }}</dd>
+            </div>
+            <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6">
+                <dt class="text-xs uppercase tracking-widest text-textos/60 mb-2">Categorías</dt>
+                <dd class="text-4xl font-black text-acento-2">{{ cifras().categorias }}</dd>
+            </div>
+        </dl>
+    </section>
+    }
+
+    <!-- RAZONES -->
+    <section class="max-w-6xl mx-auto px-6 mb-20">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (r of razones; track r.numero) {
+            <article class="bg-white/5 border border-filete/30 rounded-2xl p-8 hover:border-acento-2/60 hover:-translate-y-1 transition-all">
+                <span class="font-roboto-slab text-5xl font-bold text-acento-2/40">{{ r.numero }}</span>
+                <h2 class="text-xl font-black uppercase tracking-wide mt-4 mb-3">{{ r.titulo }}</h2>
+                <p class="text-textos/70 leading-relaxed">{{ r.texto }}</p>
+            </article>
+            }
+        </div>
+    </section>
+
+    <!-- FÁBRICA -->
+    <section class="relative w-full h-[360px] md:h-[480px] overflow-hidden mb-20">
+        <img src="assets/images/carousel/fabrica.jpeg" alt="Vista aérea de la fábrica Doublestar"
+            class="absolute inset-0 w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-black/55"></div>
+        <div class="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col justify-center">
+            <h2 class="font-roboto-slab text-3xl md:text-5xl font-bold max-w-2xl leading-tight">
+                <span class="text-acento-2">Fábrica</span> de neumáticos inteligente.
+            </h2>
+            <p class="text-textos/80 text-lg mt-4 max-w-xl">
+                Automatización y datos en cada etapa para lograr un neumático consistente, seguro y duradero.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-6xl mx-auto px-6 pb-20 text-center">
+        <h2 class="font-roboto-slab text-2xl md:text-3xl font-bold mb-6">¿Listo para elegir el tuyo?</h2>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a routerLink="/models/auto" class="bg-acento-2 hover:bg-[#a64d32] text-white font-bold uppercase tracking-wider px-8 py-3 rounded-xl transition-colors">Ver catálogo</a>
+            <a routerLink="/garantiaporkilometraje" class="border border-textos/40 hover:border-acento-2 hover:text-acento-2 font-bold uppercase tracking-wider px-8 py-3 rounded-xl transition-colors">Conocé la garantía</a>
+        </div>
+    </section>
+</div>

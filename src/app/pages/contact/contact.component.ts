@@ -1,43 +1,87 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+import { MailService, ContactoForm } from '../../services/mail.service';
+import { SeoService } from '../../services/seo.service';
+import { SITE, whatsappUrl } from '../../config/site.config';
+
+type EstadoEnvio = 'inicial' | 'enviando' | 'ok' | 'error';
 
 @Component({
   selector: 'app-contact',
-  standalone: true,
-  // ¡Importante agregar ReactiveFormsModule y CommonModule aquí!
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ContactComponent {
+export class ContactComponent implements OnInit {
   private fb = inject(FormBuilder);
+  private mail = inject(MailService);
+  private seo = inject(SeoService);
 
-  contactForm: FormGroup = this.fb.group({
-    name: ['', [Validators.required, Validators.minLength(3)]],
+  readonly site = SITE;
+  readonly whatsapp = whatsappUrl('Hola, quiero hacer una consulta sobre neumáticos Doublestar.');
+  readonly estado = signal<EstadoEnvio>('inicial');
+
+  // Mismas opciones que el formulario de kpatos.com.ar/contact
+  readonly motivos = [
+    'Información de productos',
+    'Disponibilidad',
+    'Puntos de venta',
+    'Garantías',
+    'Distribución mayorista',
+    'Soporte técnico',
+    'Consultas frecuentes',
+  ];
+
+  readonly contactForm = this.fb.nonNullable.group({
+    nombreApellido: ['', [Validators.required, Validators.minLength(3)]],
     email: ['', [Validators.required, Validators.email]],
-    subject: ['', Validators.required],
-    message: ['', [Validators.required, Validators.minLength(10)]]
+    telefono: ['', [Validators.required, Validators.pattern(/^[0-9+()\s-]{6,20}$/)]],
+    empresa: [''],
+    provinciaCiudad: ['', Validators.required],
+    motivoConsulta: ['', Validators.required],
+    mensaje: ['', [Validators.required, Validators.minLength(10)]],
   });
 
-  onSubmit() {
-    if (this.contactForm.valid) {
-      console.log('Datos del formulario:', this.contactForm.value);
-      // Aquí iría tu lógica para enviar los datos al backend (ej. un servicio HTTP)
-
-      // Reseteamos el formulario tras un envío exitoso
-      this.contactForm.reset();
-      alert('¡Mensaje enviado con éxito!');
-    } else {
-      // Marcamos todos los campos como tocados para mostrar los errores visuales
-      this.contactForm.markAllAsTouched();
-    }
+  ngOnInit(): void {
+    this.seo.updateSeoData({
+      title: 'Contacto | Neumáticos Doublestar Argentina',
+      description:
+        'Comunicate con el importador oficial de neumáticos Doublestar en Argentina. Consultas sobre productos, garantía, puntos de venta y reventa.',
+      path: '/contact',
+    });
   }
 
-  // Método auxiliar para facilitar la validación en el HTML
-  isInvalid(field: string): boolean {
-    const control = this.contactForm.get(field);
-    return !!(control && control.invalid && (control.dirty || control.touched));
+  onSubmit(): void {
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      return;
+    }
+    if (this.estado() === 'enviando') return;
+
+    this.estado.set('enviando');
+    const datos: ContactoForm = this.contactForm.getRawValue();
+
+    this.mail
+      .enviarEmail(datos)
+      .pipe(finalize(() => this.estado() === 'enviando' && this.estado.set('error')))
+      .subscribe({
+        next: () => {
+          this.estado.set('ok');
+          this.contactForm.reset();
+        },
+        error: () => this.estado.set('error'),
+      });
+  }
+
+  nuevaConsulta(): void {
+    this.estado.set('inicial');
+  }
+
+  isInvalid(field: keyof ContactoForm): boolean {
+    const control = this.contactForm.controls[field];
+    return control.invalid && (control.dirty || control.touched);
   }
 }

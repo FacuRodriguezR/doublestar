@@ -1,1 +1,70 @@
-<p>garantia-satis works!</p>,
+<div class="max-w-5xl mx-auto px-6 py-20 font-montserrat text-textos">
+
+    <!-- ENCABEZADO -->
+    <span class="text-acento-2 font-bold uppercase tracking-[0.3em] text-xs">Garantías</span>
+    <h1 class="font-roboto-slab text-4xl md:text-5xl font-bold leading-tight mt-4 mb-6">Garantía de satisfacción</h1>
+    <p class="text-lg text-textos/80 leading-relaxed max-w-3xl mb-6 border-l-4 border-acento-2 pl-5">
+        Nuestra garantía de satisfacción te permite probar el neumático adquirido durante 30 días corridos desde la compra.
+        Si el producto no cumple con tus expectativas y se encuentra en condiciones de uso normales, te lo cambiamos por
+        uno nuevo o te devolvemos el dinero. La empresa se reserva el derecho de evaluar el estado del producto para
+        validar el reclamo.
+    </p>
+    <p class="text-sm font-semibold text-textos/80 mb-12 pl-6">
+        Aplica a neumáticos Doublestar adquiridos en sucursales AutoShop.
+    </p>
+
+    <!-- DESTACADOS -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16" aria-label="Resumen de la garantía">
+        @for (d of destacados; track d.valor) {
+        <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6 border-t-4 border-t-acento-2">
+            <p class="text-2xl font-black text-acento-2 leading-tight">{{ d.valor }}</p>
+            <p class="text-sm text-textos/70 mt-2">{{ d.detalle }}</p>
+        </div>
+        }
+    </section>
+
+    <!-- CONDICIONES Y EXCLUSIONES -->
+    <section class="grid md:grid-cols-2 gap-6 mb-16">
+        <div class="bg-white/5 border border-filete/30 rounded-2xl p-8">
+            <h2 class="text-xl font-black uppercase tracking-wide mb-5 text-acento-1">Condiciones de validez</h2>
+            <ul class="space-y-3 text-textos/80 leading-relaxed list-disc pl-5 marker:text-acento-1">
+                @for (c of condiciones; track c) { <li>{{ c }}</li> }
+            </ul>
+        </div>
+        <div class="bg-white/5 border border-filete/30 rounded-2xl p-8">
+            <h2 class="text-xl font-black uppercase tracking-wide mb-5 text-acento-2">Exclusiones</h2>
+            <ul class="space-y-3 text-textos/80 leading-relaxed list-disc pl-5 marker:text-acento-2">
+                @for (e of exclusiones; track e) { <li>{{ e }}</li> }
+            </ul>
+        </div>
+    </section>
+
+    <!-- CÓMO SOLICITARLA -->
+    <section class="mb-16">
+        <h2 class="text-2xl font-black uppercase tracking-wide mb-4">Cómo solicitarla</h2>
+        <p class="text-textos/80 leading-relaxed max-w-3xl">
+            Acercate a la sucursal donde compraste los neumáticos, dentro de los 30 días, con la factura original. Allí se
+            evalúa el estado del neumático y el kilometraje recorrido para validar el reclamo.
+        </p>
+    </section>
+
+    <!-- IMPORTANTE -->
+    <section class="mb-16 bg-dark-1a border border-filete/40 rounded-2xl p-6 flex gap-4 items-start">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-acento-2 text-white font-black flex items-center justify-center" aria-hidden="true">!</span>
+        <p class="text-textos/80 leading-relaxed">
+            <strong class="text-textos">Importante:</strong> esta garantía no es transferible y es válida únicamente para el
+            comprador original.
+        </p>
+    </section>
+
+    <!-- AYUDA -->
+    <section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-gradient-to-r from-acento-1/30 to-transparent border border-acento-1/40 rounded-2xl p-8">
+        <p class="text-lg">¿Tenés dudas? Escribinos y te ayudamos.</p>
+        <a [href]="whatsapp" target="_blank" rel="noopener" class="bg-acento-1 hover:bg-emerald-800 text-white font-bold uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">WhatsApp</a>
+    </section>
+
+    <p class="mt-10 text-xs text-textos/50">
+        Las condiciones aquí publicadas son un resumen. Ante cualquier diferencia, prevalecen las condiciones de garantía
+        vigentes del importador oficial.
+    </p>
+</div>

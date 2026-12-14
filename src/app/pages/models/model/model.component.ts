@@ -1,97 +1,151 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-// Ajusta la ruta
-// Ajusta la ruta
-import { Subscription } from 'rxjs';
+import { switchMap } from 'rxjs';
 import { NeumaticosService } from '../../../services/neumaticos.service';
 import { SeoService } from '../../../services/seo.service';
-// IMPORTANTE: Aquí importarías la info detallada de Doublestar si la tienes separada
-// import { DOUBLESTAR_INFO } from '../../../model/doublestar-data'; 
+import { Neumatico, slugModelo } from '../../../model/neumaticos-model';
+import {
+  Beneficio,
+  MODELO_EXTRA,
+  ModeloExtra,
+  parseBeneficios,
+  TIPO_POR_LINEA,
+  TipoInfo,
+  TIPOS,
+} from '../../../model/tire-data';
+import { urlAbsoluta, whatsappUrl } from '../../../config/site.config';
 
-export interface EtiquetaEU {
-  consumo: string;
-  mojado: string;
-  ruidoDb: number;
-  ruidoGrado: string;
-}
+const CANTIDAD_IMAGENES = 6;
 
-export interface ProductTire {
-  title: string;
-  description: string;
-  description2: string;
-  caracteristicas: string;
-  rendimientos: string;
-  icon: string;
-  bgImage: string;
-  imageFeed: string;
-  scores: Record<string, number | string>;
-  etiquetaEU: EtiquetaEU;
-}
+const NOMBRE_CATEGORIA: Record<string, string> = {
+  auto: 'Auto',
+  camioneta: 'Camioneta',
+  utilitario: 'Utilitario',
+  camion: 'Camión',
+};
 
 @Component({
   selector: 'app-model',
-  standalone: true,
   imports: [RouterLink],
   templateUrl: './model.component.html',
   styleUrl: './model.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ModelComponent implements OnInit, OnDestroy {
+export class ModelComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private neumaticosSvc = inject(NeumaticosService);
   private seoService = inject(SeoService);
-  private cdr = inject(ChangeDetectorRef);
-  private routeSub!: Subscription;
+  private destroyRef = inject(DestroyRef);
 
-  diseno: string = '';
-  modelo: any = null;
-  public infoFeature: ProductTire | null = null;
+  readonly estado = signal<'cargando' | 'ok' | 'no-encontrado'>('cargando');
+  readonly modelo = signal<Neumatico | null>(null);
+  readonly tipo = signal<TipoInfo | null>(null);
+  readonly extra = signal<ModeloExtra>({});
+  readonly beneficios = signal<Beneficio[]>([]);
+  readonly medidas = signal<string[]>([]);
+  readonly galeria = signal<string[]>([]);
+  readonly imagenActiva = signal<string>('');
+  readonly linkWhatsapp = signal<string>('');
 
   ngOnInit(): void {
-    this.routeSub = this.route.paramMap.subscribe(params => {
-      this.diseno = params.get('id') || params.get('modelo') || '';
+    this.route.paramMap
+      .pipe(
+        switchMap((params) => {
+          this.estado.set('cargando');
+          return this.neumaticosSvc.getModelosJsonByDiseno(params.get('id') ?? '');
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (data) => this.cargar(data ?? null),
+        error: () => this.estado.set('no-encontrado'),
+      });
+  }
 
-      this.modelo = null;
-      this.infoFeature = null;
+  nombreCategoria(cat: string): string {
+    return NOMBRE_CATEGORIA[cat.toLowerCase()] ?? cat;
+  }
 
-      if (this.diseno) {
-        this.neumaticosSvc.getModelosJsonByDiseno(this.diseno).subscribe({
-          next: data => {
-            this.modelo = data;
+  seleccionarImagen(src: string): void {
+    this.imagenActiva.set(src);
+  }
 
-            if (this.modelo && this.modelo.modelo) {
-              // Aquí enlazamos con la información enriquecida (fondos, etiquetas EU, etc.)
-              // Si tienes un archivo DOUBLESTAR_INFO, descomenta la siguiente línea:
-              // const detalles = DOUBLESTAR_INFO[this.modelo.modelo];
-              // if (detalles) this.infoFeature = detalles as ProductTire;
-            }
+  /** Oculta de la galería una imagen que no se pudo cargar */
+  quitarImagen(src: string): void {
+    this.galeria.update((lista) => lista.filter((s) => s !== src));
+    if (this.imagenActiva() === src) {
+      this.imagenActiva.set(this.galeria()[0] ?? '');
+    }
+  }
 
-            this.cdr.markForCheck();
-          }
-        });
-      }
-    });
+  private cargar(modelo: Neumatico | null): void {
+    if (!modelo) {
+      this.modelo.set(null);
+      this.estado.set('no-encontrado');
+      return;
+    }
+
+    const extra = MODELO_EXTRA[modelo.modelo] ?? {};
+    const tipoKey = TIPO_POR_LINEA[modelo.subcategoty?.toUpperCase()];
+    const tipo = tipoKey ? TIPOS[tipoKey] : null;
+
+    this.modelo.set(modelo);
+    this.extra.set(extra);
+    this.tipo.set(tipo);
+    this.beneficios.set(extra.beneficios ?? parseBeneficios(modelo.feature));
+    this.medidas.set([
+      ...new Set((modelo.measurement ?? '').split(',').map((m) => m.trim()).filter(Boolean)),
+    ]);
+
+    const galeria = this.armarGaleria(modelo.image);
+    this.galeria.set(galeria);
+    this.imagenActiva.set(galeria[0] ?? '');
+
+    this.linkWhatsapp.set(
+      whatsappUrl(`Hola, quiero consultar por el neumático Doublestar ${modelo.modelo}.`),
+    );
+    this.estado.set('ok');
+
+    const descripcion =
+      extra.descripcion ??
+      `Neumático Doublestar ${modelo.modelo} para ${this.nombreCategoria(modelo.category).toLowerCase()}` +
+        (tipo ? `, línea ${tipo.siglas} (${tipo.nombre}). ` : '. ') +
+        `${this.medidas().length} medidas disponibles en Argentina.`;
 
     this.seoService.updateSeoData({
-      title: `${this.diseno} | Neumáticos Doublestar`,
-      description: `Descubre el rendimiento del neumático Doublestar ${this.diseno}. Tecnología de vanguardia para tu vehículo.`,
-      keywords: `Doublestar ${this.diseno}, llanta ${this.diseno}, neumático Doublestar, neumáticos argentina, seguridad, agarre`,
-      ogImage: '/assets/images/icons/doublestar-logo.webp' // Ajusta el logo
+      title: `${modelo.modelo} | Neumáticos Doublestar`,
+      description: descripcion,
+      keywords: `Doublestar ${modelo.modelo}, neumático ${modelo.modelo}, neumáticos ${this.nombreCategoria(modelo.category)}, Doublestar Argentina`,
+      ogImage: modelo.image,
+      ogType: 'product',
+      path: `/models/${modelo.category.toLowerCase()}/model/${slugModelo(modelo.modelo)}`,
+      jsonLd: {
+        '@type': 'Product',
+        name: `Doublestar ${modelo.modelo}`,
+        brand: { '@type': 'Brand', name: 'Doublestar' },
+        category: `Neumáticos para ${this.nombreCategoria(modelo.category).toLowerCase()}`,
+        description: descripcion,
+        ...(galeria.length ? { image: galeria.map((src) => urlAbsoluta(src)) } : {}),
+        ...(this.medidas().length
+          ? {
+              additionalProperty: {
+                '@type': 'PropertyValue',
+                name: 'Medidas disponibles',
+                value: this.medidas().join(', '),
+              },
+            }
+          : {}),
+      },
     });
   }
 
-  ngOnDestroy(): void {
-    if (this.routeSub) {
-      this.routeSub.unsubscribe();
-    }
-  }
-
-  getStrokeOffset(score: string | number): number {
-    if (typeof score === 'string') {
-      const parsed = parseFloat(score);
-      if (isNaN(parsed)) return 175.9;
-      score = parsed;
-    }
-    return 175.9 - (175.9 * score / 10);
+  /** Las imágenes siguen el patrón .../1-modelo-m.webp ... .../6-modelo-m.webp */
+  private armarGaleria(imagen: string | undefined): string[] {
+    if (!imagen) return [];
+    if (!/\/1-[^/]+$/.test(imagen)) return [imagen];
+    return Array.from({ length: CANTIDAD_IMAGENES }, (_, i) =>
+      imagen.replace(/\/1-([^/]+)$/, `/${i + 1}-$1`),
+    );
   }
 }

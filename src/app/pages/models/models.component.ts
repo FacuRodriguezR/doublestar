@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { NeumaticosService } from '../../services/neumaticos.service';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
-import { Neumatico } from '../../model/neumaticos-model';
+import { Neumatico, slugModelo } from '../../model/neumaticos-model';
 import { SeoService } from '../../services/seo.service';
 
 
@@ -20,6 +20,7 @@ export class ModelsComponent implements OnInit {
   seoService = inject(SeoService);
 
   modelos: Neumatico[] = [];
+  readonly slug = slugModelo;
   categoria: string | null = '';
   imagenActual: string = '';
 
@@ -66,6 +67,22 @@ export class ModelsComponent implements OnInit {
           descripcion: 'Estructura reforzada (identificados con la letra "C") y compuesto resistente a la abrasión, pensados para soportar carga constante con máxima durabilidad.'
         }
       ]
+    },
+    'camion': {
+      titulo: 'CAMIÓN',
+      descripcionGeneral: 'La línea Double Star para camión y ómnibus está pensada para el transporte profesional. <b>Su construcción radial y sus compuestos resistentes al desgaste reducen el costo por kilómetro</b>, tanto en larga distancia como en uso regional y urbano.',
+      tipos: [
+        {
+          siglas: 'LONG-HAUL',
+          nombre: 'Larga distancia',
+          descripcion: 'Dibujo longitudinal para estabilidad direccional y desgaste parejo en recorridos largos por ruta.'
+        },
+        {
+          siglas: 'DRIVE',
+          nombre: 'Eje de tracción',
+          descripcion: 'Tacos transversales y diseño autolimpiante para máxima tracción en uso regional y urbano.'
+        }
+      ]
     }
   };
 
@@ -83,30 +100,35 @@ export class ModelsComponent implements OnInit {
       if (catParam) {
         const categoriaNormalizada = catParam.toLowerCase();
 
-        if (this.imagenesPorCategoria[categoriaNormalizada]) {
-          this.imagenActual = this.imagenesPorCategoria[categoriaNormalizada];
-        }
+        this.imagenActual = this.imagenesPorCategoria[categoriaNormalizada] ?? '';
 
         this.cargarModelos(categoriaNormalizada);
+        this.actualizarSeo(categoriaNormalizada);
 
         this.cdr.markForCheck();
       }
     });
+  }
+
+  private actualizarSeo(categoria: string): void {
+    const info = this.infoPorCategoria[categoria];
+    const nombre = info ? info.titulo.charAt(0) + info.titulo.slice(1).toLowerCase() : 'Modelos';
+    const siglas = info ? info.tipos.map((t: { siglas: string }) => t.siglas).join(', ') : '';
 
     this.seoService.updateSeoData({
-      title: 'Modelos de Neumáticos | Gamas AT, MT, UHP y VAN | Double Star',
-      description: 'Explora el catálogo completo de neumáticos Double Star. Encontrá la línea ideal para tu vehículo: todoterreno AT/MT, alto rendimiento UHP y carga VAN.',
-      keywords: 'modelos Double Star, neumáticos todoterreno, neumáticos UHP, neumáticos VAN, catálogo de llantas, neumáticos 4x4, Double Star Argentina, llantas de alto rendimiento',
-      ogImage: '/assets/images/icons/doublestar.svg'
+      title: `Neumáticos Doublestar para ${nombre.toLowerCase()}${siglas ? ` | ${siglas}` : ''}`,
+      description: info
+        ? `Catálogo de neumáticos Doublestar para ${nombre.toLowerCase()} en Argentina: líneas ${siglas}. Conocé modelos, medidas disponibles y características.`
+        : 'Catálogo completo de neumáticos Doublestar en Argentina.',
+      keywords: `neumáticos ${nombre.toLowerCase()}, Doublestar ${nombre.toLowerCase()}, ${siglas}, Doublestar Argentina`,
+      path: `/models/${categoria}`,
     });
   }
 
   private cargarModelos(categoria: string): void {
     this.neumaticosSvc.getModelosJson().subscribe({
       next: data => {
-        console.log('data recibida:', data);
         this.modelos = data.filter(item => item.category.toLowerCase() === categoria);
-        console.log('modelos filtrados:', this.modelos);
         this.cdr.markForCheck();
       },
       error: error => console.error('Error al cargar modelos', error)
