@@ -5,16 +5,78 @@
 <div class="model-page bg-white text-dark-333 font-montserrat pb-20">
 
     <!-- HERO -->
-    <section class="relative h-[300px] md:h-[480px] overflow-hidden bg-gradient-to-r from-degrade-start to-degrade-end">
-        <div class="absolute inset-0 bg-gradient-to-t from-dark-1a/80 to-transparent"></div>
-        <div class="absolute inset-0 flex items-center justify-center p-4">
-            @if (m.image) {
-            <img [src]="m.image" [alt]="'Neumático Doublestar ' + m.modelo"
-                class="w-full max-w-[220px] md:max-w-[320px] h-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)]" />
-            } @else {
-            <span class="text-textos/60 text-6xl md:text-8xl font-black tracking-tighter uppercase">{{ m.modelo }}</span>
-            }
+    <section class="hero relative overflow-hidden bg-gradient-to-br from-degrade-start via-dark-1a to-degrade-end text-textos">
+        <!-- Fondo: textura de banda, resplandor y nombre del modelo como marca de agua -->
+        <div class="hero-textura absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-resplandor absolute inset-0" aria-hidden="true"></div>
+        <span class="hero-marca-agua absolute -bottom-6 md:-bottom-12 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-black uppercase tracking-tighter leading-none"
+            aria-hidden="true">{{ m.modelo }}</span>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-10 pt-10 pb-14 md:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+
+            <!-- Texto -->
+            <div class="order-2 md:order-1 text-center md:text-left">
+                <div class="mb-4 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <span class="bg-acento-2 text-textos text-[10px] font-black uppercase tracking-widest py-1 px-3 rounded-sm">
+                        {{ nombreCategoria(m.category) }}
+                    </span>
+                    @if (m.subcategoty) {
+                    <span class="text-acento-2 text-xs font-bold uppercase tracking-widest">Línea {{ m.subcategoty }}</span>
+                    }
+                </div>
+
+                <p class="text-textos/60 text-sm font-bold uppercase tracking-[0.3em] mb-1">Doublestar</p>
+                <h1 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-4">{{ m.modelo }}</h1>
+
+                @if (t) {
+                <p class="text-base md:text-lg text-textos/75 font-roboto-slab mb-8">
+                    <strong class="text-textos">{{ t.siglas }}</strong> · {{ t.nombre }}
+                </p>
+                }
+
+                <!-- Datos rápidos -->
+                <dl class="grid grid-cols-3 max-w-md mx-auto md:mx-0 mb-8 divide-x divide-textos/15 border-y border-textos/15">
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Medidas</dt>
+                        <dd class="text-2xl font-black">{{ medidas().length }}</dd>
+                    </div>
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Rodado</dt>
+                        <dd class="text-2xl font-black whitespace-nowrap">{{ rodados() || '—' }}</dd>
+                    </div>
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Tipo</dt>
+                        <dd class="text-2xl font-black">{{ t?.siglas ?? '—' }}</dd>
+                    </div>
+                </dl>
+
+                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                    <a [href]="linkWhatsapp()" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 bg-acento-1 hover:bg-emerald-800 text-white font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                        Consultar disponibilidad
+                    </a>
+                    <button type="button" (click)="irAMedidas()"
+                        class="inline-flex items-center gap-2 border border-textos/30 hover:border-acento-2 hover:text-acento-2 font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                        Ver medidas ↓
+                    </button>
+                </div>
+            </div>
+
+            <!-- Neumático -->
+            <div class="order-1 md:order-2 relative flex items-center justify-center min-h-[260px] md:min-h-[440px]">
+                <div class="absolute w-[190px] h-[190px] md:w-[320px] md:h-[320px] rounded-full bg-acento-2/15 blur-3xl" aria-hidden="true"></div>
+                @if (m.image) {
+                <img [src]="m.image" [alt]="'Neumático Doublestar ' + m.modelo" fetchpriority="high"
+                    class="relative w-full max-w-[230px] md:max-w-[360px] h-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" />
+                } @else {
+                <span class="relative text-textos/60 text-6xl md:text-8xl font-black tracking-tighter uppercase">{{ m.modelo }}</span>
+                }
+                <div class="absolute bottom-2 md:bottom-4 w-[60%] h-6 rounded-[50%] bg-black/60 blur-xl" aria-hidden="true"></div>
+            </div>
         </div>
+
+        <!-- Filete inferior con los colores de la marca -->
+        <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-acento-2 via-acento-2 to-acento-1" aria-hidden="true"></div>
     </section>
 
     <div class="max-w-7xl mx-auto px-6 md:px-10">
@@ -30,22 +92,10 @@
 
         <!-- ENCABEZADO -->
         <header class="mb-10 border-b border-filete/20 pb-8">
-            <div class="mb-3 flex flex-wrap items-center gap-2">
-                <span class="bg-acento-2 text-textos text-[10px] font-black uppercase tracking-widest py-1 px-3 rounded-sm">
-                    {{ nombreCategoria(m.category) }}
-                </span>
-                @if (m.subcategoty) {
-                <span class="text-acento-1 text-xs font-bold uppercase tracking-widest">Línea {{ m.subcategoty }}</span>
-                }
-            </div>
-
-            <h1 class="text-5xl md:text-6xl font-extrabold uppercase tracking-tighter mb-4 text-dark-1a">{{ m.modelo }}</h1>
-
-            @if (t) {
-            <p class="text-lg text-dark-333/70 font-medium mb-6 font-roboto-slab">
-                <strong class="text-dark-1a">{{ t.siglas }}</strong> · {{ t.nombre }}
-            </p>
-            }
+            <h2 class="text-xs font-black uppercase tracking-wider text-dark-1a mb-4 flex items-center gap-3">
+                <span class="w-1.5 h-5 bg-acento-2 rounded-full"></span>
+                Sobre el {{ m.modelo }}
+            </h2>
 
             <p class="max-w-3xl text-lg text-dark-333 leading-relaxed border-l-4 border-acento-2 pl-6">
                 {{ extra().descripcion ?? t?.descripcion }}
@@ -72,7 +122,7 @@
         }
 
         <!-- GALERÍA + MEDIDAS -->
-        <section class="grid md:grid-cols-2 gap-12 items-stretch mb-20 bg-fondo-home p-8 md:p-12 rounded-[2.5rem] border border-filete/20">
+        <section id="medidas" class="scroll-mt-24 grid md:grid-cols-2 gap-12 items-stretch mb-20 bg-fondo-home p-8 md:p-12 rounded-[2.5rem] border border-filete/20">
 
             <div class="flex flex-col items-center justify-center gap-6">
                 @if (imagenActiva()) {
@@ -114,18 +164,38 @@
 
         <!-- USO Y RENDIMIENTO DEL TIPO -->
         @if (t) {
-        <section class="grid md:grid-cols-3 gap-6 mb-20" aria-label="Uso y rendimiento">
-            <div class="p-6 border-l-4 border-acento-1 bg-fondo-home/60 rounded-r-xl">
-                <h3 class="uppercase text-xs text-acento-1 font-bold tracking-wider mb-2">Uso recomendado</h3>
-                <p class="text-dark-1a text-sm leading-relaxed">{{ t.uso }}</p>
-            </div>
-            <div class="p-6 border-l-4 border-acento-1 bg-fondo-home/60 rounded-r-xl">
-                <h3 class="uppercase text-xs text-acento-1 font-bold tracking-wider mb-2">Tecnología de diseño</h3>
-                <p class="text-dark-1a text-sm leading-relaxed">{{ t.caracteristicas }}</p>
-            </div>
-            <div class="p-6 border-l-4 border-acento-1 bg-fondo-home/60 rounded-r-xl">
-                <h3 class="uppercase text-xs text-acento-1 font-bold tracking-wider mb-2">Rendimiento</h3>
-                <p class="text-dark-1a text-sm leading-relaxed">{{ t.rendimiento }}</p>
+        <!-- Mismo lenguaje que el banner "Modelos" del home: foto con capa de color, corte en diagonal y títulos en Roboto Slab -->
+        <section class="relative mb-20 drop-shadow-[0_15px_15px_rgba(0,0,0,0.45)]" aria-labelledby="titulo-tipo">
+            <div class="relative overflow-hidden [clip-path:polygon(0_0,100%_0,97%_100%,0_100%)]">
+                <img [src]="m.category === 'camion' ? 'assets/images/carousel/camion_homebw.jpg' : 'assets/images/carousel/vehiculos_homebw.jpg'"
+                    alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                <div class="absolute inset-0 mix-blend-multiply"
+                    [style.background-color]="m.category === 'camion' ? 'rgb(26 27 32 / 0.85)' : 'rgb(30 71 38 / 0.85)'"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
+
+                <div class="relative px-8 py-10 md:px-14 md:py-14 text-white">
+                    <div class="inline-block border border-white rounded-full px-4 py-1 text-sm font-montserrat tracking-wide mb-4 bg-black/10 backdrop-blur-sm">
+                        Tipo de neumático
+                    </div>
+                    <h2 id="titulo-tipo" class="font-roboto-slab font-bold text-3xl md:text-5xl leading-tight mb-10 max-w-3xl">
+                        <span class="text-[#cf5b31]">{{ t.siglas }}</span> {{ t.nombre }}
+                    </h2>
+
+                    <dl class="grid md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-white/20 md:pr-10">
+                        <div class="md:pr-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Uso recomendado</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.uso }}</dd>
+                        </div>
+                        <div class="md:px-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Diseño</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.caracteristicas }}</dd>
+                        </div>
+                        <div class="md:pl-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Rendimiento</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.rendimiento }}</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </section>
         }

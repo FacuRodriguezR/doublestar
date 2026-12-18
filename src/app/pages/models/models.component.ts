@@ -81,15 +81,27 @@ export class ModelsComponent implements OnInit {
           siglas: 'DRIVE',
           nombre: 'Eje de tracción',
           descripcion: 'Tacos transversales y diseño autolimpiante para máxima tracción en uso regional y urbano.'
+        },
+        {
+          siglas: 'OFF ROAD',
+          nombre: 'Fuera de ruta',
+          descripcion: 'Tacos grandes, compuesto anti desgarro y talón reforzado para minería, obra y caminos de tierra o ripio con carga pesada.'
+        },
+        {
+          siglas: 'LIGHT TRUCK',
+          nombre: 'Camión liviano',
+          descripcion: 'Para camiones livianos y minibuses en reparto urbano y regional, con desgaste parejo y buena estabilidad de manejo.'
         }
       ]
     }
   };
 
+  /** Imagen de cabecera de cada categoría (public/assets/images/modelos) */
   private readonly imagenesPorCategoria: Record<string, string> = {
-    'auto': '/assets/images/categorias/ds-auto.png',
-    'camioneta': '/assets/images/categorias/ds-camioneta.jpg',
-    'utilitario': '/assets/images/categorias/ds-utilitario.jpg'
+    'auto': '/assets/images/modelos/auto.webp',
+    'camioneta': '/assets/images/modelos/camioneta.webp',
+    'utilitario': '/assets/images/modelos/utilitario.webp',
+    'camion': '/assets/images/modelos/camion.webp'
   };
 
   ngOnInit(): void {

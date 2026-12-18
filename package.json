@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:doublestar": "node dist/doublestar/server/server.mjs"
+    "serve:ssr:doublestar": "node dist/doublestar/server/server.mjs",
+    "sync:api": "node scripts/sync-api.mjs"
   },
   "prettier": {
     "printWidth": 100,

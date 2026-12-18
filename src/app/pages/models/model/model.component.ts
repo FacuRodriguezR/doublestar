@@ -47,6 +47,8 @@ export class ModelComponent implements OnInit {
   readonly galeria = signal<string[]>([]);
   readonly imagenActiva = signal<string>('');
   readonly linkWhatsapp = signal<string>('');
+  /** Rodados disponibles, para el resumen del hero (ej.: "R16" o "R15 a R18") */
+  readonly rodados = signal<string>('');
 
   ngOnInit(): void {
     this.route.paramMap
@@ -65,6 +67,10 @@ export class ModelComponent implements OnInit {
 
   nombreCategoria(cat: string): string {
     return NOMBRE_CATEGORIA[cat.toLowerCase()] ?? cat;
+  }
+
+  irAMedidas(): void {
+    document.getElementById('medidas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   seleccionarImagen(src: string): void {
@@ -97,6 +103,7 @@ export class ModelComponent implements OnInit {
     this.medidas.set([
       ...new Set((modelo.measurement ?? '').split(',').map((m) => m.trim()).filter(Boolean)),
     ]);
+    this.rodados.set(this.calcularRodados(this.medidas()));
 
     const galeria = this.armarGaleria(modelo.image);
     this.galeria.set(galeria);
@@ -138,6 +145,22 @@ export class ModelComponent implements OnInit {
           : {}),
       },
     });
+  }
+
+  /** Extrae el rodado de cada medida (195/50R16 → 16, 12.00R24 → 24, 9.5R17.5 → 17.5) */
+  private calcularRodados(medidas: string[]): string {
+    const rodados = [
+      ...new Set(
+        medidas
+          .map((m) => /R\s?(\d{2}(?:\.\d)?)/i.exec(m)?.[1])
+          .filter((r): r is string => !!r)
+          .map(Number),
+      ),
+    ].sort((a, b) => a - b);
+    if (!rodados.length) return '';
+    const min = rodados[0];
+    const max = rodados[rodados.length - 1];
+    return min === max ? `R${min}` : `R${min} a R${max}`;
   }
 
   /** Las imágenes siguen el patrón .../1-modelo-m.webp ... .../6-modelo-m.webp */

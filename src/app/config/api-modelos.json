@@ -1,0 +1,8 @@
+{
+  "_ayuda": "Configuración de npm run sync:api. Las medidas publicadas salen de la API de RedAutoshop (lo que se importa). Los textos, líneas e imágenes de cada modelo se cargan a mano en public/assets/data/neumaticos.json y src/app/model/tire-data.ts. 'alias' traduce un diseño de la API al nombre del modelo en el sitio, si difieren.",
+  "api": {
+    "url": "https://api.redautoshop.com.ar/articulos-view/",
+    "proveedor": "DOUBLESTAR"
+  },
+  "alias": {}
+}

@@ -36,8 +36,8 @@ export class CarouselComponent implements OnInit, OnDestroy {
       titlePart1: 'Potencia en cada',
       titlePart2: 'kilómetro',
       hasVideo: false,
-      image: 'assets/images/carousel/otro-auto.png',
-      imageMobile: 'assets/images/carousel/otro-auto-mobile.png',
+      image: 'assets/images/carousel/camion_carrousel.webp',
+      imageMobile: 'assets/images/carousel/camion_carrousel.webp',
     }
   ];
 

@@ -8,7 +8,17 @@
  *   Solo cargar datos verificados con la ficha oficial del fabricante.
  */
 
-export type TipoNeumatico = 'UHP' | 'HP' | 'HT' | 'AT' | 'MT' | 'VAN' | 'TBR_LH' | 'TBR_DRIVE';
+export type TipoNeumatico =
+  | 'UHP'
+  | 'HP'
+  | 'HT'
+  | 'AT'
+  | 'MT'
+  | 'VAN'
+  | 'TBR_LH'
+  | 'TBR_DRIVE'
+  | 'TBR_OFF'
+  | 'TBR_LT';
 
 export interface TipoInfo {
   siglas: string;
@@ -93,6 +103,24 @@ export const TIPOS: Record<TipoNeumatico, TipoInfo> = {
     caracteristicas: 'Tacos transversales para tracción y diseño autolimpiante.',
     rendimiento: 'Agarre en arranques y pendientes, con buena resistencia a cortes y desgarros.',
   },
+  TBR_OFF: {
+    siglas: 'TBR',
+    nombre: 'Camión / Fuera de ruta',
+    descripcion:
+      'Neumáticos radiales para camión que trabajan en caminos de tierra, ripio, minería y obra, donde la carcasa sufre cortes e impactos.',
+    uso: 'Volcadores, camiones mineros y de construcción con uso mixto o mayormente fuera del asfalto.',
+    caracteristicas: 'Tacos de gran tamaño, compuesto anti desgarro y talón reforzado para cargas pesadas.',
+    rendimiento: 'Resistencia a cortes y pinchaduras, tracción en terreno suelto y larga vida útil.',
+  },
+  TBR_LT: {
+    siglas: 'LT',
+    nombre: 'Camión liviano',
+    descripcion:
+      'Neumáticos radiales para camiones livianos, minibuses y utilitarios de carga que circulan en ciudad y en ruta.',
+    uso: 'Reparto urbano y regional, camiones livianos y minibuses.',
+    caracteristicas: 'Diseño de banda con surcos longitudinales y compuesto de bajo desgaste.',
+    rendimiento: 'Estabilidad de manejo, desgaste parejo y buen rendimiento kilométrico.',
+  },
 };
 
 /** Línea del catálogo (campo `subcategoty`) → tipo de neumático */
@@ -101,9 +129,12 @@ export const TIPO_POR_LINEA: Record<string, TipoNeumatico> = {
   'HP MAXIMUM': 'HP',
   'SUV LANDRIDER': 'HT',
   'MT WILDTIGER': 'MT',
+  'AT WILDWOLF': 'AT',
   'COMMERCIAL & VAN': 'VAN',
   'LONG-HAUL': 'TBR_LH',
   DRIVE: 'TBR_DRIVE',
+  'OFF ROAD': 'TBR_OFF',
+  'LIGHT TRUCK': 'TBR_LT',
 };
 
 export interface Beneficio {
@@ -126,6 +157,13 @@ export const BENEFICIOS: Record<string, Beneficio> = {
   'EXCELLENT DRAINAGE': { etiqueta: 'Evacuación de agua', descripcion: 'Canales que reducen el riesgo de aquaplaning.' },
   REGIONAL: { etiqueta: 'Uso regional', descripcion: 'Pensado para recorridos regionales.' },
   'URBAN ROAD': { etiqueta: 'Uso urbano', descripcion: 'Apto para circulación en ciudad.' },
+  'LONG-HAUL': { etiqueta: 'Larga distancia', descripcion: 'Pensado para recorridos largos por ruta.' },
+  'HIGH MILEAGE': { etiqueta: 'Alto kilometraje', descripcion: 'Desgaste parejo y mayor vida útil.' },
+  'HEAVY LOAD': { etiqueta: 'Carga pesada', descripcion: 'Talón y carcasa reforzados para más capacidad de carga.' },
+  'OFF ROAD': { etiqueta: 'Fuera de ruta', descripcion: 'Preparado para tierra, ripio y caminos de obra.' },
+  'MIX ROAD': { etiqueta: 'Uso mixto', descripcion: 'Rinde tanto en asfalto como en caminos sin pavimentar.' },
+  'SHORT BRAKING DISTANCE': { etiqueta: 'Frenado corto', descripcion: 'Menor distancia de frenado.' },
+  'LOW NOISE': { etiqueta: 'Bajo ruido', descripcion: 'Dibujo diseñado para rodar más silencioso.' },
 };
 
 // Ordenadas de mayor a menor largo para que "WET GRIP" gane sobre una posible "GRIP"
@@ -171,5 +209,43 @@ export const MODELO_EXTRA: Record<string, ModeloExtra> = {
       { etiqueta: 'Antideslizante', descripcion: 'Ranuras laterales finas que mejoran el agarre.' },
       { etiqueta: 'Expulsor de piedras', descripcion: 'Protege el fondo de los surcos.' },
     ],
+  },
+  DU05: {
+    // No figura en el catálogo PCR 2025-03: datos de la ficha UE (EPREL) y fuentes públicas
+    descripcion:
+      'Neumático de verano para auto, pensado para el uso diario en ciudad y autopista. Su dibujo asimétrico favorece la evacuación de agua y aporta estabilidad y buen agarre en piso mojado.',
+  },
+  // Descripciones traducidas de los catálogos oficiales Doublestar (PCR 2025-03 y TBR 2025-03)
+  W01: {
+    descripcion:
+      'Neumático All Terrain para camionetas y SUVs. El diseño escalonado de los bordes de los tacos y los surcos autolimpiantes evitan la retención de piedras y reducen el daño a la banda. Su dibujo inspirado en la garra de un lobo mejora el agarre un 15 %, y el flanco con diseño tipo escudo reduce hasta un 80 % la probabilidad de daño al golpear un cordón.',
+  },
+  DSR266: {
+    descripcion:
+      'Neumático para todas las posiciones en larga distancia. Sus tres surcos longitudinales en zigzag generan poco calor y ofrecen buena resistencia en mojado; el compuesto anti desgaste prolonga la vida útil y reduce el consumo de combustible, y el hombro cerrado aporta buena respuesta de dirección.',
+  },
+  DSR118: {
+    descripcion:
+      'Neumático para eje de remolque y semirremolque en larga distancia y uso urbano. Sus cinturones de acero reforzados mejoran la capacidad de carga y la seguridad; la carcasa de alta flexión aumenta la durabilidad y permite recaparlo, y su dibujo de bajo ruido brinda una excelente respuesta de dirección.',
+  },
+  DUA100: {
+    descripcion:
+      'Neumático para todas las posiciones de camiones livianos y minibuses. Su diseño de banda y compuesto exclusivos aumentan el kilometraje y reducen el desgaste irregular; los cuatro surcos longitudinales brindan excelente manejo y evacuación de agua, y la estructura de cinturones optimizada mejora la estabilidad.',
+  },
+  DFA101: {
+    descripcion:
+      'Neumático de tracción para uso mixto y minería. Su dibujo de tacos grandes ofrece excelente tracción y agarre en caminos mineros con baja generación de calor, y el compuesto especial resiste desgarros, pinchaduras y desgaste.',
+  },
+  DSR157: {
+    descripcion:
+      'Neumático para todas las posiciones en uso fuera de ruta. El talón reforzado y la mayor resistencia de los alambres de acero aumentan la durabilidad un 20 %; el dibujo longitudinal profundo da buena tracción y capacidad de ascenso, y su compuesto con resina anti desgarro refuerza la carcasa.',
+  },
+  DSR668: {
+    descripcion:
+      'Neumático para todas las posiciones en uso fuera de ruta y carga pesada. El talón reforzado mejora la capacidad de carga y el dibujo de tacos grandes brinda excelente resistencia a las pinchaduras.',
+  },
+  DSR688: {
+    descripcion:
+      'Neumático para todas las posiciones en uso fuera de ruta y carga pesada. El talón reforzado mejora la capacidad de carga y el dibujo de tacos grandes brinda excelente resistencia a las pinchaduras.',
   },
 };

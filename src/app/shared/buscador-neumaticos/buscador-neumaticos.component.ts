@@ -26,7 +26,8 @@ export interface Resultado {
 /**
  * Interpreta una medida del catálogo. Soporta:
  *  - Métrica: 205/55R16, 245/45ZR18, 215/70R16LT, 265/70R16LT/C, 295/80R22.5
- *  - Sin perfil: 205R16LT/C, 175R13LT/C, 11R22.5
+ *  - Sin perfil: 205R16LT/C, 175R13LT/C, 11R22.5, 7.50R16, 12.00R24
+ *  - Con índice de carga y velocidad (medidas de la API): 205/55R16 91V, 195/75R16C 107/105R
  *  - Alto perfil (flotación): 31x10.50R15LT, 37x13.50R26LT
  */
 export function parseMedida(texto: string): MedidaParseada | null {
@@ -39,7 +40,7 @@ export function parseMedida(texto: string): MedidaParseada | null {
   m = s.match(/^(\d{2})X(\d{1,2}\.\d{1,2})Z?R(\d{2}(?:\.\d)?)/);
   if (m) return { original, ancho: `${m[1]}x${m[2]}`, perfil: SIN_PERFIL, rodado: m[3] };
 
-  m = s.match(/^(\d{2,3})Z?R(\d{2}(?:\.\d)?)/);
+  m = s.match(/^(\d{1,3}(?:\.\d{1,2})?)Z?R(\d{2}(?:\.\d)?)/);
   if (m) return { original, ancho: m[1], perfil: SIN_PERFIL, rodado: m[2] };
 
   return null;
