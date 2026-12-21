@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { SeoService } from '../../services/seo.service';
 import { whatsappUrl } from '../../config/site.config';
 
-// Fuente: https://www.redautoshop.com.ar/garantias (Garantía de satisfacción – 30 días de uso)
-// En RedAutoshop figura para Kumho, Triangle y Firemax; Guerrini confirmó que también cubre Doublestar.
+// Fuente: garantías oficiales Doublestar de Guerrini Neumáticos
+// (PCR_Doublestar_S.pdf: auto y camioneta, 30 días · Doublestar_TBR_S.pdf: transporte, 60 días)
 
 @Component({
   selector: 'app-garantia-satis',
@@ -17,35 +17,33 @@ export class GarantiaSatisComponent implements OnInit {
 
   readonly whatsapp = whatsappUrl('Hola, quiero consultar por la garantía de satisfacción Doublestar.');
 
-
-  readonly destacados = [
-    { valor: '30 días', detalle: 'corridos desde la fecha de compra' },
-    { valor: '< 1.000 km', detalle: 'de uso comprobable' },
-    { valor: '> 7 mm', detalle: 'de profundidad de dibujo' },
-    { valor: 'Cambio o reembolso', detalle: 'neumático nuevo del mismo modelo o devolución del dinero' },
-  ];
-
-  readonly condiciones = [
-    'El reclamo debe realizarse dentro de los 30 días corridos desde la fecha de compra, presentando la factura original.',
-    'El neumático debe tener menos de 1.000 km de uso comprobable.',
-    'El producto debe conservar una profundidad de dibujo mayor a 7 mm y no presentar daños físicos visibles, reparaciones o señales de mal uso.',
-    'El cliente puede optar entre el cambio por un neumático nuevo del mismo modelo o el reembolso del dinero abonado.',
-    'La garantía solo aplica para uso particular, quedando excluido el uso comercial o deportivo.',
-  ];
-
-  readonly exclusiones = [
-    'Neumáticos que presenten daños, cortes, pinchazos o reparaciones.',
-    'Neumáticos con desgaste irregular o uso exigido, como cargas excesivas, presiones inadecuadas o mala alineación.',
-    'Reclamos fuera del plazo de 30 días desde la compra.',
-    'Neumáticos utilizados para competencias, actividades comerciales intensivas o terrenos no convencionales.',
-    'Clientes que no presenten la factura de compra original.',
+  readonly planes = [
+    {
+      linea: 'Auto, SUV y pick up',
+      plazo: '30 días',
+      detallePlazo: 'de uso',
+      puntos: [
+        'Probá el neumático que compraste durante 30 días.',
+        'Si no cumple con tus expectativas, lo cambiamos por uno nuevo o te devolvemos la totalidad del dinero.',
+      ],
+    },
+    {
+      linea: 'Transporte: camión y ómnibus',
+      plazo: '60 días',
+      detallePlazo: 'desde la fecha de factura',
+      puntos: [
+        'Usá el neumático durante 60 días a partir de la fecha de factura de la compra.',
+        'Si no responde a tu satisfacción, podés cambiarlo por otro de la misma categoría o, a tu elección, recibir la devolución del dinero en efectivo, contra la devolución del producto usado.',
+        'Es complementaria a la garantía de fábrica, que cubre al neumático de cualquier falla técnica.',
+      ],
+    },
   ];
 
   ngOnInit(): void {
     this.seo.updateSeoData({
       title: 'Garantía de satisfacción | Neumáticos Doublestar',
       description:
-        'Probá tus neumáticos durante 30 días. Si no cumplen tus expectativas, te los cambiamos o te devolvemos el dinero. Conocé las condiciones.',
+        'Probá tus neumáticos Doublestar: 30 días en auto, SUV y pick up, y 60 días en camión. Si no cumplen tus expectativas, te los cambiamos o te devolvemos el dinero.',
       path: '/garantiadesatisfaccion',
     });
   }

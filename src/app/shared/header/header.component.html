@@ -13,9 +13,17 @@
     <div class="flex items-center z-20">
 
         <!-- Botón Menú Mobile -->
-        <button (click)="toggleMobileMenu()" [class.rotate-45]="isMobileMenuOpen()"
-            class="flex md:hidden items-center justify-center bg-[#1a1d21] text-white border border-zinc-800/60 w-15 h-15 rounded-full transition-transform duration-300 focus:outline-none text-3xl font-light leading-none shadow-lg">
-            <span class="transform -translate-y-[2px]">+</span>
+        <button type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="isMobileMenuOpen()"
+            [attr.aria-label]="isMobileMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+            class="flex md:hidden items-center justify-center text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="w-8 h-8" aria-hidden="true">
+                @if (isMobileMenuOpen()) {
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                } @else {
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                }
+            </svg>
         </button>
 
         <!-- Contenedor Enlaces / Menú -->

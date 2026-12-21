@@ -4,67 +4,64 @@
     <span class="text-acento-2 font-bold uppercase tracking-[0.3em] text-xs">Garantías</span>
     <h1 class="font-roboto-slab text-4xl md:text-5xl font-bold leading-tight mt-4 mb-6">Garantía de satisfacción</h1>
     <p class="text-lg text-textos/80 leading-relaxed max-w-3xl mb-6 border-l-4 border-acento-2 pl-5">
-        Nuestra garantía de satisfacción te permite probar el neumático adquirido durante 30 días corridos desde la compra.
-        Si el producto no cumple con tus expectativas y se encuentra en condiciones de uso normales, te lo cambiamos por
-        uno nuevo o te devolvemos el dinero. La empresa se reserva el derecho de evaluar el estado del producto para
-        validar el reclamo.
+        Doublestar ofrece neumáticos de prestigio internacional, elaborados con la más alta calidad y tecnología. Por eso
+        contás con una garantía de satisfacción: probá tus neumáticos y, si no cumplen con tus expectativas, te los
+        cambiamos o te devolvemos el dinero.
     </p>
     <p class="text-sm font-semibold text-textos/80 mb-12 pl-6">
-        Aplica a neumáticos Doublestar adquiridos en sucursales AutoShop.
+        La garantía la otorga el local donde comprás tus neumáticos Doublestar.
     </p>
 
-    <!-- DESTACADOS -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16" aria-label="Resumen de la garantía">
-        @for (d of destacados; track d.valor) {
-        <div class="bg-dark-1a border border-filete/40 rounded-2xl p-6 border-t-4 border-t-acento-2">
-            <p class="text-2xl font-black text-acento-2 leading-tight">{{ d.valor }}</p>
-            <p class="text-sm text-textos/70 mt-2">{{ d.detalle }}</p>
+    <!-- PLANES POR TIPO DE NEUMÁTICO -->
+    <section class="grid md:grid-cols-2 gap-6 mb-16" aria-label="Plazos de la garantía según el tipo de neumático">
+        @for (plan of planes; track plan.linea) {
+        <div class="bg-white/5 border border-filete/30 rounded-2xl p-8 border-t-4 border-t-acento-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-textos/70">{{ plan.linea }}</h2>
+            <p class="mt-3 mb-6">
+                <span class="text-4xl md:text-5xl font-black text-acento-2">{{ plan.plazo }}</span>
+                <span class="block text-sm text-textos/70 mt-1">{{ plan.detallePlazo }}</span>
+            </p>
+            <ul class="space-y-3 text-textos/80 leading-relaxed list-disc pl-5 marker:text-acento-1">
+                @for (punto of plan.puntos; track punto) { <li>{{ punto }}</li> }
+            </ul>
         </div>
         }
     </section>
 
-    <!-- CONDICIONES Y EXCLUSIONES -->
-    <section class="grid md:grid-cols-2 gap-6 mb-16">
-        <div class="bg-white/5 border border-filete/30 rounded-2xl p-8">
-            <h2 class="text-xl font-black uppercase tracking-wide mb-5 text-acento-1">Condiciones de validez</h2>
-            <ul class="space-y-3 text-textos/80 leading-relaxed list-disc pl-5 marker:text-acento-1">
-                @for (c of condiciones; track c) { <li>{{ c }}</li> }
-            </ul>
-        </div>
-        <div class="bg-white/5 border border-filete/30 rounded-2xl p-8">
-            <h2 class="text-xl font-black uppercase tracking-wide mb-5 text-acento-2">Exclusiones</h2>
-            <ul class="space-y-3 text-textos/80 leading-relaxed list-disc pl-5 marker:text-acento-2">
-                @for (e of exclusiones; track e) { <li>{{ e }}</li> }
-            </ul>
-        </div>
+    <!-- QUÉ NO CUBRE -->
+    <section class="mb-16 bg-dark-1a border border-filete/40 rounded-2xl p-6 flex gap-4 items-start">
+        <span class="shrink-0 w-8 h-8 rounded-full bg-acento-2 text-white font-black flex items-center justify-center" aria-hidden="true">!</span>
+        <p class="text-textos/80 leading-relaxed">
+            <strong class="text-textos">Qué no cubre:</strong> esta garantía no cubre roturas accidentales que pudieran
+            afectar al neumático por el uso o mal uso del mismo. Si alguno de los neumáticos sujetos a la garantía de
+            satisfacción sufre una rotura accidental, la garantía pierde vigencia en forma automática para el conjunto de
+            la compra efectuada.
+        </p>
     </section>
 
     <!-- CÓMO SOLICITARLA -->
     <section class="mb-16">
         <h2 class="text-2xl font-black uppercase tracking-wide mb-4">Cómo solicitarla</h2>
         <p class="text-textos/80 leading-relaxed max-w-3xl">
-            Acercate a la sucursal donde compraste los neumáticos, dentro de los 30 días, con la factura original. Allí se
-            evalúa el estado del neumático y el kilometraje recorrido para validar el reclamo.
+            Acercate al local donde compraste los neumáticos, dentro del plazo que corresponde a tu tipo de neumático, con
+            la factura de compra.
         </p>
     </section>
 
-    <!-- IMPORTANTE -->
-    <section class="mb-16 bg-dark-1a border border-filete/40 rounded-2xl p-6 flex gap-4 items-start">
-        <span class="shrink-0 w-8 h-8 rounded-full bg-acento-2 text-white font-black flex items-center justify-center" aria-hidden="true">!</span>
-        <p class="text-textos/80 leading-relaxed">
-            <strong class="text-textos">Importante:</strong> esta garantía no es transferible y es válida únicamente para el
-            comprador original.
-        </p>
-    </section>
+    <!-- RESPALDO -->
+    <p class="mb-16 font-roboto-slab text-xl md:text-2xl leading-snug max-w-3xl">
+        Solo un producto altamente confiable nos da la confianza de asumir la responsabilidad de avalar con nuestro
+        prestigio la marca <span class="text-acento-2 font-bold">Doublestar</span>.
+    </p>
 
     <!-- AYUDA -->
     <section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 bg-gradient-to-r from-acento-1/30 to-transparent border border-acento-1/40 rounded-2xl p-8">
-        <p class="text-lg">¿Tenés dudas? Escribinos y te ayudamos.</p>
-        <a [href]="whatsapp" target="_blank" rel="noopener" class="bg-acento-1 hover:bg-emerald-800 text-white font-bold uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">WhatsApp</a>
+        <p class="text-lg">¿Tenés dudas sobre tu garantía? Escribinos y te ayudamos.</p>
+        <a [href]="whatsapp" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-acento-1 hover:bg-emerald-800 text-white font-bold uppercase tracking-wider px-6 py-3 rounded-xl transition-colors"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556M7.994 14.52a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>WhatsApp</a>
     </section>
 
     <p class="mt-10 text-xs text-textos/50">
-        Las condiciones aquí publicadas son un resumen. Ante cualquier diferencia, prevalecen las condiciones de garantía
-        vigentes del importador oficial.
+        Las condiciones aquí publicadas son un resumen. Ante cualquier diferencia, prevalecen las condiciones de la
+        garantía oficial que entrega el local al momento de la compra.
     </p>
 </div>

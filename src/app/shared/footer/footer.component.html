@@ -50,36 +50,40 @@
                 </div>
             </div>
 
-            <!-- Columna 2: Neumáticos -->
-            <nav aria-label="Neumáticos" class="flex flex-col items-center md:items-start">
-                <h3 class="font-bold text-white text-lg mb-4">Neumáticos</h3>
-                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
-                    <li><a routerLink="/models/auto" class="hover:text-white transition-colors">Auto</a></li>
-                    <li><a routerLink="/models/camioneta" class="hover:text-white transition-colors">SUV / Pick Up</a></li>
-                    <li><a routerLink="/models/utilitario" class="hover:text-white transition-colors">Utilitario</a></li>
-                    <li><a routerLink="/models/camion" class="hover:text-white transition-colors">Camión</a></li>
+            <!-- Columnas de links (escritorio) -->
+            @for (seccion of secciones; track seccion.titulo) {
+            <nav [attr.aria-label]="seccion.titulo" class="hidden md:flex flex-col items-start">
+                <h3 class="font-bold text-white text-lg mb-4">{{ seccion.titulo }}</h3>
+                <ul class="space-y-2 text-gray-400 font-light">
+                    @for (link of seccion.links; track link.ruta) {
+                    <li><a [routerLink]="link.ruta" class="hover:text-white transition-colors">{{ link.texto }}</a></li>
+                    }
                 </ul>
             </nav>
+            }
 
-            <!-- Columna 3: Empresa -->
-            <nav aria-label="Empresa" class="flex flex-col items-center md:items-start">
-                <h3 class="font-bold text-white text-lg mb-4">Doublestar</h3>
-                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
-                    <li><a routerLink="/about" class="hover:text-white transition-colors">¿Quiénes somos?</a></li>
-                    <li><a routerLink="/porqueDoublestar" class="hover:text-white transition-colors">¿Por qué Doublestar?</a></li>
-                    <li><a routerLink="/contact" class="hover:text-white transition-colors">Contacto</a></li>
-                </ul>
-            </nav>
-
-            <!-- Columna 4: Asistencia -->
-            <nav aria-label="Asistencia" class="flex flex-col items-center md:items-start">
-                <h3 class="font-bold text-white text-lg mb-4">Asistencia</h3>
-                <ul class="space-y-2 text-gray-400 font-light text-center md:text-left">
-                    <li><a routerLink="/faqs" class="hover:text-white transition-colors">Preguntas frecuentes</a></li>
-                    <li><a routerLink="/garantiaporkilometraje" class="hover:text-white transition-colors">Garantía por kilometraje</a></li>
-                    <li><a routerLink="/garantiadesatisfaccion" class="hover:text-white transition-colors">Garantía de satisfacción</a></li>
-                </ul>
-            </nav>
+            <!-- Acordeones (mobile) -->
+            <div class="md:hidden -order-1">
+                @for (seccion of secciones; track seccion.titulo) {
+                <details class="group border-b border-gray-700">
+                    <summary
+                        class="flex justify-between items-center cursor-pointer list-none [&::-webkit-details-marker]:hidden text-white text-lg font-bold py-4">
+                        {{ seccion.titulo }}
+                        <svg class="w-5 h-5 transition-transform duration-200 group-open:rotate-180" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </summary>
+                    <nav [attr.aria-label]="seccion.titulo">
+                        <ul class="space-y-3 pb-5 pl-4 text-gray-400 font-light">
+                            @for (link of seccion.links; track link.ruta) {
+                            <li><a [routerLink]="link.ruta" class="hover:text-white transition-colors">{{ link.texto }}</a></li>
+                            }
+                        </ul>
+                    </nav>
+                </details>
+                }
+            </div>
 
         </div>
     </div>
