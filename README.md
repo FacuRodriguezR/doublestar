@@ -1,59 +1,74 @@
-# Doublestar
+# Doublestar Argentina
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Sitio web de neumáticos Doublestar en Argentina (importador oficial: Guerrini Neumáticos S.A.).
 
-## Development server
+Hecho con Angular 20 + SSR (Express), Tailwind CSS 4. Las páginas se prerenderizan en el build
+(una por categoría y por modelo del catálogo).
 
-To start a local development server, run:
+## Requisitos
 
-```bash
-ng serve
-```
+- Node.js 20 o superior
+- `npm install`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm start            # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Build y producción
 
 ```bash
-ng generate --help
+npm run build                    # genera dist/doublestar/{browser,server}
+npm run serve:ssr:doublestar     # levanta el servidor Node (puerto 4000)
 ```
 
-## Building
+El sitio necesita un servidor con **Node** (no es un hosting estático): el servidor Express sirve
+los archivos de `dist/doublestar/browser`, renderiza las páginas y genera `/sitemap.xml` y
+`/robots.txt`. Se recomienda correrlo con PM2 (o similar) detrás de un reverse proxy con HTTPS.
 
-To build the project run:
+Variables de entorno:
+
+| Variable        | Uso                                                                  |
+| --------------- | -------------------------------------------------------------------- |
+| `PORT`          | Puerto del servidor (por defecto `4000`).                            |
+| `ALLOWED_HOSTS` | Hosts extra aceptados por el servidor, separados por coma (opcional). |
+
+Para desplegar se copia la carpeta `dist/doublestar` completa al servidor y se ejecuta
+`node dist/doublestar/server/server.mjs`.
+
+## Configuración
+
+Los datos institucionales están centralizados en `src/app/config/site.config.ts`:
+
+- `url`: dominio público, sin barra final (ej.: `https://www.doublestar.com.ar`). **Completarlo
+  antes de publicar**: de ahí salen las URLs canónicas, `og:url`, el sitemap, robots.txt y los
+  hosts que acepta el servidor.
+- Contacto (WhatsApp, email, teléfono, dirección, horario).
+- `redes`: las que estén vacías no se muestran en el sitio.
+
+El formulario de contacto envía los mails a través de la API de RedAutoshop
+(`src/app/services/mail.service.ts`).
+
+## Catálogo de neumáticos
+
+- `public/assets/data/neumaticos.json`: modelos, categorías, medidas e imágenes.
+- `src/app/model/tire-data.ts`: textos y características de cada modelo.
+- Imágenes: `public/assets/images/neumaticos/<MODELO>/` (en `.webp`).
+
+Las medidas se sincronizan con la API de RedAutoshop:
 
 ```bash
-ng build
+npm run sync:api
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+El script (`scripts/sync-api.mjs`, configurado en `src/app/config/api-modelos.json`) actualiza las
+medidas de cada modelo en `neumaticos.json` y avisa qué diseños de la API no tienen modelo en el
+sitio. Después de sincronizar hay que volver a hacer el build para regenerar las páginas.
 
-## Running unit tests
+## Pendientes antes de publicar
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Completar `url` en `site.config.ts`.
+- Sacar de `public/` los archivos de diseño que no usa el sitio (PSD y carpetas `PNG/`,
+  `Con Fondo/`, `Sin Fondo/`), porque se copian completos al build.
+- Confirmar que la API de mails acepte peticiones desde el dominio nuevo (CORS).
