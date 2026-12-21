@@ -43,7 +43,7 @@ export class PorqueDoublestarComponent implements OnInit {
     {
       numero: '03',
       titulo: 'Una gama para cada vehículo',
-      texto: 'Líneas UHP y HP para auto, HT y MT para camioneta, VAN para utilitarios y radiales para camión.',
+      texto: 'Líneas UHP y HP para auto, HT y MT para SUV y pick up, VAN para utilitarios y radiales para camión.',
     },
     {
       numero: '04',
@@ -67,7 +67,7 @@ export class PorqueDoublestarComponent implements OnInit {
       title: '¿Por qué elegir Doublestar? | Neumáticos Doublestar',
       path: '/porqueDoublestar',
       description:
-        'Más de 100 años de experiencia, fábrica Industria 4.0, gama completa para auto, camioneta, utilitario y camión, y garantía oficial en Argentina.',
+        'Más de 100 años de experiencia, fábrica Industria 4.0, gama completa para auto, SUV/pick up, utilitario y camión, y garantía oficial en Argentina.',
     });
   }
 }

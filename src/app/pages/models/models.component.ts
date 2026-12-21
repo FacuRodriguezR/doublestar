@@ -42,8 +42,8 @@ export class ModelsComponent implements OnInit {
       ]
     },
     'camioneta': {
-      titulo: 'CAMIONETA',
-      descripcionGeneral: 'La línea Double Star para camionetas y SUVs está pensada para resistir mayores cargas y adaptarse a terrenos variados. <b>La estructura reforzada y el diseño de taco garantizan tracción</b> tanto en ciudad como en caminos exigentes, cuidando la integridad del vehículo en todo momento.',
+      titulo: 'SUV / PICK UP',
+      descripcionGeneral: 'La línea Double Star para SUV y pick up está pensada para resistir mayores cargas y adaptarse a terrenos variados. <b>La estructura reforzada y el diseño de taco garantizan tracción</b> tanto en ciudad como en caminos exigentes, cuidando la integridad del vehículo en todo momento.',
       tipos: [
         {
           siglas: 'AT',

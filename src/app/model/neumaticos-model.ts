@@ -16,3 +16,11 @@ export interface Neumatico {
 export function slugModelo(modelo: string): string {
     return modelo.trim().replace(/\s+/g, '-');
 }
+
+/** Categorías en el orden en que se muestran, con su nombre visible */
+export const NOMBRE_CATEGORIA: Record<string, string> = {
+    auto: 'Auto',
+    camioneta: 'SUV / Pick Up',
+    utilitario: 'Utilitario',
+    camion: 'Camión',
+};

@@ -17,11 +17,11 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.updateSeoData({
-      title: 'Neumáticos Doublestar Argentina | Auto, Camioneta, Utilitario y Camión',
+      title: 'Neumáticos Doublestar Argentina | Auto, SUV/Pick Up, Utilitario y Camión',
       description:
-        'Neumáticos Doublestar para auto, camioneta, utilitario y camión. Buscá tu medida y conocé la gama oficial importada por Guerrini Neumáticos.',
+        'Neumáticos Doublestar para auto, SUV/pick up, utilitario y camión. Buscá tu medida y conocé la gama oficial importada por Guerrini Neumáticos.',
       keywords:
-        'neumáticos Doublestar, Doublestar Argentina, neumáticos auto, neumáticos camioneta, neumáticos utilitario, neumáticos camión, Guerrini Neumáticos',
+        'neumáticos Doublestar, Doublestar Argentina, neumáticos auto, neumáticos camioneta, neumáticos SUV, neumáticos pick up, neumáticos utilitario, neumáticos camión, Guerrini Neumáticos',
       path: '/home',
     });
   }

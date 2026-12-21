@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { NeumaticosService } from '../../../services/neumaticos.service';
 import { SeoService } from '../../../services/seo.service';
-import { Neumatico, slugModelo } from '../../../model/neumaticos-model';
+import { Neumatico, NOMBRE_CATEGORIA, slugModelo } from '../../../model/neumaticos-model';
 import {
   Beneficio,
   MODELO_EXTRA,
@@ -17,13 +17,6 @@ import {
 import { urlAbsoluta, whatsappUrl } from '../../../config/site.config';
 
 const CANTIDAD_IMAGENES = 6;
-
-const NOMBRE_CATEGORIA: Record<string, string> = {
-  auto: 'Auto',
-  camioneta: 'Camioneta',
-  utilitario: 'Utilitario',
-  camion: 'Camión',
-};
 
 @Component({
   selector: 'app-model',
