@@ -29,9 +29,9 @@ los archivos de `dist/doublestar/browser`, renderiza las páginas y genera `/sit
 
 Variables de entorno:
 
-| Variable        | Uso                                                                  |
-| --------------- | -------------------------------------------------------------------- |
-| `PORT`          | Puerto del servidor (por defecto `4000`).                            |
+| Variable        | Uso                                                                   |
+| --------------- | --------------------------------------------------------------------- |
+| `PORT`          | Puerto del servidor (por defecto `4000`).                             |
 | `ALLOWED_HOSTS` | Hosts extra aceptados por el servidor, separados por coma (opcional). |
 
 Para desplegar se copia la carpeta `dist/doublestar` completa al servidor y se ejecuta

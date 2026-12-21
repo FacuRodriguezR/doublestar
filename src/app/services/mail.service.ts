@@ -5,7 +5,7 @@ import { plantillaConfirmacionConsulta } from './mail-templates';
 
 const API_URL = 'https://api.redautoshop.com.ar';
 // Mismo endpoint que usa el formulario de Kpatos
-const ENDPOINT = `${API_URL}/pedidos/emailkp`;
+const ENDPOINT = `${API_URL}/pedidos/emaildoubles`;
 
 export interface ContactoForm {
   nombreApellido: string;
