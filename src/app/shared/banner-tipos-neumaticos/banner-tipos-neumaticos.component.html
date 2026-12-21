@@ -1,1 +1,59 @@
-<p>banner-tipos-neumaticos works!</p>,
+<section
+    class="bg-[linear-gradient(to_right,var(--color-degrade-start),var(--color-degrade-end))] py-16 w-full flex flex-col items-center font-sans overflow-hidden">
+
+    <!-- Título Principal -->
+    <h2 class="text-[#567d46] text-4xl md:text-5xl font-roboto-slab font-bold mb-12 tracking-wide">
+        Modelos
+    </h2>
+
+    <!-- Contenedor de las tarjetas superpuestas -->
+    <div class="relative w-full max-w-5xl h-[380px] md:h-[450px]">
+
+        <!-- Tarjeta 1: Vehículos livianos (Fondo y sombra) -->
+        <a routerLink="/models/auto" aria-label="Ver neumáticos para vehículos livianos"
+            class="block absolute left-4 md:left-[8%] top-0 w-[80%] md:w-[55%] h-[200px] md:h-[260px] z-10 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)] cursor-pointer group">
+
+            <!-- Contenido con corte en diagonal (clip-path) -->
+            <div class="w-full h-full relative [clip-path:polygon(0_0,100%_0,95%_100%,0_100%)] overflow-hidden">
+
+                <!-- Imagen de fondo (Reemplazar src) -->
+                <img src="assets/images/carousel/vehiculos_homebw.jpg" alt="Vehículos livianos"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+
+                <!-- Capa de color verde superpuesta -->
+                <div class="absolute inset-0 bg-[#1e4726]/85 mix-blend-multiply transition-colors duration-300"></div>
+
+                <!-- Texto de la tarjeta -->
+                <div class="absolute inset-0 flex items-center px-8 md:px-12">
+                    <h3 class="text-white text-3xl md:text-4xl font-roboto-slab font-bold drop-shadow-md">
+                        Vehículos livianos
+                    </h3>
+                </div>
+            </div>
+        </a>
+
+        <!-- Tarjeta 2: Transporte pesado (Fondo y sombra) -->
+        <a routerLink="/models/camion" aria-label="Ver neumáticos para transporte pesado"
+            class="block absolute right-4 md:right-[8%] bottom-0 w-[80%] md:w-[55%] h-[200px] md:h-[260px] z-20 drop-shadow-[0_15px_15px_rgba(0,0,0,0.8)] cursor-pointer group">
+
+            <!-- Contenido con corte en diagonal (clip-path) en ambos lados -->
+            <div class="w-full h-full relative [clip-path:polygon(5%_0,100%_0,100%_100%,0_100%)] overflow-hidden">
+
+                <!-- Imagen de fondo (Reemplazar src) -->
+                <img src="assets/images/carousel/camion_homebw.jpg" alt="Transporte pesado"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale-[30%]" />
+
+                <!-- Capa de color oscuro superpuesta -->
+                <div class="absolute inset-0 bg-[#1a1b20]/80 mix-blend-multiply transition-colors duration-300"></div>
+
+                <!-- Texto de la tarjeta -->
+                <div class="absolute inset-0 flex items-center px-12 md:px-16">
+                    <h3 class="text-white text-3xl md:text-4xl font-roboto-slab font-bold drop-shadow-md">
+                        Transporte pesado
+                    </h3>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>

@@ -1,1 +1,258 @@
-<p>model works!</p>,
+@switch (estado()) {
+@case ('ok') {
+@let m = modelo()!;
+@let t = tipo();
+<div class="model-page bg-white text-dark-333 font-montserrat pb-20">
+
+    <!-- HERO -->
+    <section class="hero relative overflow-hidden bg-gradient-to-br from-degrade-start via-dark-1a to-degrade-end text-textos">
+        <!-- Fondo: textura de banda, resplandor y nombre del modelo como marca de agua -->
+        <div class="hero-textura absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-resplandor absolute inset-0" aria-hidden="true"></div>
+        <span class="hero-marca-agua absolute -bottom-6 md:-bottom-12 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-black uppercase tracking-tighter leading-none"
+            aria-hidden="true">{{ m.modelo }}</span>
+
+        <div class="relative max-w-7xl mx-auto px-6 md:px-10 pt-10 pb-14 md:py-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+
+            <!-- Texto -->
+            <div class="order-2 md:order-1 text-center md:text-left">
+                <div class="mb-4 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <span class="bg-acento-2 text-textos text-[10px] font-black uppercase tracking-widest py-1 px-3 rounded-sm">
+                        {{ nombreCategoria(m.category) }}
+                    </span>
+                    @if (m.subcategoty) {
+                    <span class="text-acento-2 text-xs font-bold uppercase tracking-widest">Línea {{ m.subcategoty }}</span>
+                    }
+                </div>
+
+                <p class="text-textos/60 text-sm font-bold uppercase tracking-[0.3em] mb-1">Doublestar</p>
+                <h1 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-4">{{ m.modelo }}</h1>
+
+                @if (t) {
+                <p class="text-base md:text-lg text-textos/75 font-roboto-slab mb-8">
+                    <strong class="text-textos">{{ t.siglas }}</strong> · {{ t.nombre }}
+                </p>
+                }
+
+                <!-- Datos rápidos -->
+                <dl class="grid grid-cols-3 max-w-md mx-auto md:mx-0 mb-8 divide-x divide-textos/15 border-y border-textos/15">
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Medidas</dt>
+                        <dd class="text-2xl font-black">{{ medidas().length }}</dd>
+                    </div>
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Rodado</dt>
+                        <dd class="text-2xl font-black whitespace-nowrap">{{ rodados() || '—' }}</dd>
+                    </div>
+                    <div class="py-3 px-2">
+                        <dt class="text-[10px] font-bold uppercase tracking-widest text-textos/50">Tipo</dt>
+                        <dd class="text-2xl font-black">{{ t?.siglas ?? '—' }}</dd>
+                    </div>
+                </dl>
+
+                <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                    <a [href]="linkWhatsapp()" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 bg-acento-1 hover:bg-emerald-800 text-white font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556M7.994 14.52a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+                        Consultar disponibilidad
+                    </a>
+                    <button type="button" (click)="irAMedidas()"
+                        class="inline-flex items-center gap-2 border border-textos/30 hover:border-acento-2 hover:text-acento-2 font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                        Ver medidas ↓
+                    </button>
+                </div>
+            </div>
+
+            <!-- Neumático -->
+            <div class="order-1 md:order-2 relative flex items-center justify-center min-h-[260px] md:min-h-[440px]">
+                <div class="absolute w-[190px] h-[190px] md:w-[320px] md:h-[320px] rounded-full bg-acento-2/15 blur-3xl" aria-hidden="true"></div>
+                @if (m.image) {
+                <img [src]="m.image" [alt]="'Neumático Doublestar ' + m.modelo" fetchpriority="high"
+                    class="relative w-full max-w-[230px] md:max-w-[360px] h-auto object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" />
+                } @else {
+                <span class="relative text-textos/60 text-6xl md:text-8xl font-black tracking-tighter uppercase">{{ m.modelo }}</span>
+                }
+                <div class="absolute bottom-2 md:bottom-4 w-[60%] h-6 rounded-[50%] bg-black/60 blur-xl" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <!-- Filete inferior con los colores de la marca -->
+        <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-acento-2 via-acento-2 to-acento-1" aria-hidden="true"></div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+
+        <!-- MIGAS DE PAN -->
+        <nav aria-label="Ubicación" class="py-6 text-xs font-semibold uppercase tracking-wider text-dark-333/60">
+            <a routerLink="/home" class="hover:text-acento-2">Inicio</a>
+            <span class="mx-2">/</span>
+            <a [routerLink]="['/models', m.category]" class="hover:text-acento-2">{{ nombreCategoria(m.category) }}</a>
+            <span class="mx-2">/</span>
+            <span class="text-dark-1a">{{ m.modelo }}</span>
+        </nav>
+
+        <!-- ENCABEZADO -->
+        <header class="mb-10 border-b border-filete/20 pb-8">
+            <h2 class="text-xs font-black uppercase tracking-wider text-dark-1a mb-4 flex items-center gap-3">
+                <span class="w-1.5 h-5 bg-acento-2 rounded-full"></span>
+                Sobre el {{ m.modelo }}
+            </h2>
+
+            <p class="max-w-3xl text-lg text-dark-333 leading-relaxed border-l-4 border-acento-2 pl-6">
+                {{ extra().descripcion ?? t?.descripcion }}
+            </p>
+        </header>
+
+        <!-- BENEFICIOS -->
+        @if (beneficios().length) {
+        <section class="mb-16" aria-labelledby="titulo-beneficios">
+            <h2 id="titulo-beneficios" class="text-xs font-black uppercase tracking-wider text-dark-1a mb-6 flex items-center gap-3">
+                <span class="w-1.5 h-5 bg-acento-2 rounded-full"></span>
+                Beneficios
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                @for (b of beneficios(); track b.etiqueta) {
+                <div class="bg-fondo-home rounded-2xl p-5 border border-filete/10">
+                    <span class="block w-2 h-2 rounded-full bg-acento-1 mb-3"></span>
+                    <h3 class="font-black text-sm uppercase tracking-wide text-dark-1a mb-1">{{ b.etiqueta }}</h3>
+                    <p class="text-xs text-dark-333/70 leading-snug">{{ b.descripcion }}</p>
+                </div>
+                }
+            </div>
+        </section>
+        }
+
+        <!-- GALERÍA + MEDIDAS -->
+        <section id="medidas" class="scroll-mt-24 grid md:grid-cols-2 gap-12 items-stretch mb-20 bg-fondo-home p-8 md:p-12 rounded-[2.5rem] border border-filete/20">
+
+            <div class="flex flex-col items-center justify-center gap-6">
+                @if (imagenActiva()) {
+                <img [src]="imagenActiva()" [alt]="'Neumático Doublestar ' + m.modelo"
+                    class="w-full max-w-[280px] md:max-w-sm aspect-square object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)]" />
+                }
+                @if (galeria().length > 1) {
+                <div class="flex flex-wrap justify-center gap-2">
+                    @for (src of galeria(); track src; let i = $index) {
+                    <button type="button" (click)="seleccionarImagen(src)"
+                        [attr.aria-label]="'Ver imagen ' + (i + 1)"
+                        [class.ring-2]="src === imagenActiva()"
+                        class="w-14 h-14 bg-white rounded-lg p-1 ring-acento-2 border border-filete/20 hover:border-acento-2 transition">
+                        <img [src]="src" alt="" (error)="quitarImagen(src)" class="w-full h-full object-contain" loading="lazy" />
+                    </button>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="bg-white p-8 rounded-[2rem] border border-filete/10 shadow-lg flex flex-col">
+                <h2 class="mb-6 text-xs font-black uppercase tracking-wider text-dark-1a flex items-center gap-3">
+                    <span class="w-1.5 h-5 bg-acento-2 rounded-full"></span>
+                    Medidas disponibles ({{ medidas().length }})
+                </h2>
+
+                <ul class="flex flex-wrap gap-2.5 max-h-[280px] overflow-y-auto pr-2 custom-scrollbar mb-8">
+                    @for (medida of medidas(); track medida) {
+                    <li class="bg-dark-333 text-textos font-black text-xs md:text-sm px-4 py-2 rounded-lg">{{ medida }}</li>
+                    }
+                </ul>
+
+                <a [href]="linkWhatsapp()" target="_blank" rel="noopener"
+                    class="mt-auto inline-flex items-center justify-center gap-2 bg-acento-1 hover:bg-emerald-800 text-white font-bold text-sm uppercase tracking-wider px-6 py-3 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 8 0a7.86 7.86 0 0 0-7.61 7.63c0 1.57.41 3.1 1.18 4.45L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.332 0 7.86-3.53 7.86-7.86a7.83 7.83 0 0 0-2.257-5.556M7.994 14.52a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+                    Consultar disponibilidad
+                </a>
+            </div>
+        </section>
+
+        <!-- USO Y RENDIMIENTO DEL TIPO -->
+        @if (t) {
+        <!-- Mismo lenguaje que el banner "Modelos" del home: foto con capa de color, corte en diagonal y títulos en Roboto Slab -->
+        <section class="relative mb-20 drop-shadow-[0_15px_15px_rgba(0,0,0,0.45)]" aria-labelledby="titulo-tipo">
+            <div class="relative overflow-hidden [clip-path:polygon(0_0,100%_0,97%_100%,0_100%)]">
+                <img [src]="m.category === 'camion' ? 'assets/images/carousel/camion_homebw.jpg' : 'assets/images/carousel/vehiculos_homebw.jpg'"
+                    alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+                <div class="absolute inset-0 mix-blend-multiply"
+                    [style.background-color]="m.category === 'camion' ? 'rgb(26 27 32 / 0.85)' : 'rgb(30 71 38 / 0.85)'"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent"></div>
+
+                <div class="relative px-8 py-10 md:px-14 md:py-14 text-white">
+                    <div class="inline-block border border-white rounded-full px-4 py-1 text-sm font-montserrat tracking-wide mb-4 bg-black/10 backdrop-blur-sm">
+                        Tipo de neumático
+                    </div>
+                    <h2 id="titulo-tipo" class="font-roboto-slab font-bold text-3xl md:text-5xl leading-tight mb-10 max-w-3xl">
+                        <span class="text-[#cf5b31]">{{ t.siglas }}</span> {{ t.nombre }}
+                    </h2>
+
+                    <dl class="grid md:grid-cols-3 gap-4 md:gap-0 md:divide-x md:divide-white/20 md:pr-10">
+                        <div class="md:pr-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Uso recomendado</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.uso }}</dd>
+                        </div>
+                        <div class="md:px-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Diseño</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.caracteristicas }}</dd>
+                        </div>
+                        <div class="md:pl-8">
+                            <dt class="font-roboto-slab font-bold text-xl mb-2">Rendimiento</dt>
+                            <dd class="text-white/80 leading-relaxed">{{ t.rendimiento }}</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+        }
+
+        <!-- ETIQUETA UE (solo si hay datos oficiales cargados) -->
+        @if (extra().etiquetaEU; as eu) {
+        <section class="bg-white rounded-3xl p-8 md:p-10 mb-16 shadow-lg border border-filete/10">
+            <h2 class="text-2xl font-bold text-dark-1a mb-8 uppercase tracking-tighter text-center">Etiquetado UE</h2>
+            <dl class="grid grid-cols-3 gap-6 max-w-xl mx-auto text-center">
+                <div>
+                    <dt class="text-[10px] font-black uppercase text-dark-333/70">Consumo</dt>
+                    <dd class="text-3xl font-black text-acento-1">{{ eu.consumo }}</dd>
+                </div>
+                <div>
+                    <dt class="text-[10px] font-black uppercase text-dark-333/70">Agarre en mojado</dt>
+                    <dd class="text-3xl font-black text-acento-1">{{ eu.mojado }}</dd>
+                </div>
+                <div>
+                    <dt class="text-[10px] font-black uppercase text-dark-333/70">Ruido exterior</dt>
+                    <dd class="text-3xl font-black text-acento-1">{{ eu.ruidoGrado }} <span class="text-sm text-dark-333">{{ eu.ruidoDb }} dB</span></dd>
+                </div>
+            </dl>
+        </section>
+        }
+
+        <!-- RESPALDO -->
+        <section class="bg-gradient-to-r from-degrade-start to-degrade-end text-textos p-10 md:p-14 rounded-[3rem] border-t-4 border-acento-2 flex flex-col md:flex-row md:items-center gap-8 justify-between">
+            <div class="max-w-2xl">
+                <h2 class="text-acento-2 font-bold uppercase text-xs tracking-widest mb-4">Respaldo oficial</h2>
+                <p class="text-2xl md:text-3xl font-light leading-tight font-roboto-slab">
+                    Importado por Guerrini Neumáticos con garantía oficial en Argentina.
+                </p>
+            </div>
+            <div class="flex flex-col gap-3 shrink-0">
+                <a routerLink="/garantiaporkilometraje" class="text-sm font-bold uppercase tracking-wider hover:text-acento-2">Garantía por kilometraje →</a>
+                <a [routerLink]="['/models', m.category]" class="text-sm font-bold uppercase tracking-wider hover:text-acento-2">Más modelos de {{ nombreCategoria(m.category) }} →</a>
+            </div>
+        </section>
+    </div>
+</div>
+}
+@case ('no-encontrado') {
+<div class="flex flex-col items-center justify-center min-h-[60vh] gap-6 px-6 text-center font-montserrat">
+    <h1 class="text-3xl font-black uppercase text-textos">Modelo no encontrado</h1>
+    <p class="text-textos/70">El modelo que buscás no está en el catálogo o cambió de nombre.</p>
+    <a routerLink="/models/auto" class="bg-acento-2 text-white font-bold uppercase tracking-wider px-6 py-3 rounded-xl">Ver catálogo</a>
+</div>
+}
+@default {
+<div class="flex flex-col items-center justify-center h-screen bg-fondo-home text-acento-1 uppercase font-bold tracking-widest text-sm gap-4 font-montserrat" role="status">
+    <svg class="animate-spin h-8 w-8 text-acento-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+    Cargando datos del modelo...
+</div>
+}
+}

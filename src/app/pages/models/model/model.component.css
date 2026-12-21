@@ -1,3 +1,30 @@
 :host {
   display: block;
 }
+
+/* --- Hero del modelo --- */
+
+/* Textura sutil de banda de rodamiento (líneas diagonales) que se desvanece hacia los bordes */
+.hero-textura {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgb(240 233 230 / 0.035) 0 2px,
+    transparent 2px 22px
+  );
+  mask-image: radial-gradient(ellipse at 70% 50%, #000 0%, transparent 70%);
+}
+
+/* Resplandor de los colores de la marca detrás del neumático */
+.hero-resplandor {
+  background:
+    radial-gradient(circle at 72% 45%, rgb(198 90 52 / 0.28), transparent 45%),
+    radial-gradient(circle at 15% 90%, rgb(71 126 80 / 0.22), transparent 40%);
+}
+
+/* Nombre del modelo gigante, relleno muy tenue.
+   No usar contorno (text-stroke): Montserrat es variable y el contorno marca las líneas internas de cada letra. */
+.hero-marca-agua {
+  font-size: clamp(7rem, 24vw, 20rem);
+  color: rgb(240 233 230 / 0.035);
+}
+

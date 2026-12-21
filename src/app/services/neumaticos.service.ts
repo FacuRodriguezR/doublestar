@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 // import { environment } from '../environments/environment';
-import { Neumatico } from '../model/neumaticos-model';
+import { Neumatico, slugModelo } from '../model/neumaticos-model';
 
 @Injectable({
   providedIn: 'root'
@@ -57,7 +57,7 @@ export class NeumaticosService {
   getModelosJsonByDiseno(diseno: string): Observable<any> {
     return this.http.get<Neumatico[]>('/assets/data/neumaticos.json').pipe(
       map(data => {
-        return data.find(item => item.modelo === diseno);
+        return data.find(item => slugModelo(item.modelo) === slugModelo(diseno));
       })
     )
   }

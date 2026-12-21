@@ -1,156 +1,186 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
-import { Neumatico } from '../../model/neumaticos-model';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Neumatico, slugModelo } from '../../model/neumaticos-model';
 import { NeumaticosService } from '../../services/neumaticos.service';
 
-interface MedidaEstructurada {
-  ancho: string;
-  perfil: string;
-  rodado: string;
+/** Valor que representa "sin perfil" (medidas tipo 205R16LT/C, 11R22.5 o 31x10.50R15LT) */
+export const SIN_PERFIL = '-';
+
+/** Una medida del campo `measurement`, interpretada en sus partes */
+export interface MedidaParseada {
+  original: string; // tal cual figura en el JSON, ej.: "215/70R16LT"
+  ancho: string; // "215", "11" o "31x10.50"
+  perfil: string; // "70" o SIN_PERFIL
+  rodado: string; // "16", "22.5"
+}
+
+interface MedidaDeModelo extends MedidaParseada {
+  neumatico: Neumatico;
+}
+
+export interface Resultado {
+  neumatico: Neumatico;
+  medidas: string[]; // medidas del modelo que coinciden con la búsqueda
+}
+
+/**
+ * Interpreta una medida del catálogo. Soporta:
+ *  - Métrica: 205/55R16, 245/45ZR18, 215/70R16LT, 265/70R16LT/C, 295/80R22.5
+ *  - Sin perfil: 205R16LT/C, 175R13LT/C, 11R22.5, 7.50R16, 12.00R24
+ *  - Con índice de carga y velocidad (medidas de la API): 205/55R16 91V, 195/75R16C 107/105R
+ *  - Alto perfil (flotación): 31x10.50R15LT, 37x13.50R26LT
+ */
+export function parseMedida(texto: string): MedidaParseada | null {
+  const original = texto.trim();
+  const s = original.toUpperCase();
+
+  let m = s.match(/^(\d{3})\/(\d{2})Z?R(\d{2}(?:\.\d)?)/);
+  if (m) return { original, ancho: m[1], perfil: m[2], rodado: m[3] };
+
+  m = s.match(/^(\d{2})X(\d{1,2}\.\d{1,2})Z?R(\d{2}(?:\.\d)?)/);
+  if (m) return { original, ancho: `${m[1]}x${m[2]}`, perfil: SIN_PERFIL, rodado: m[3] };
+
+  m = s.match(/^(\d{1,3}(?:\.\d{1,2})?)Z?R(\d{2}(?:\.\d)?)/);
+  if (m) return { original, ancho: m[1], perfil: SIN_PERFIL, rodado: m[2] };
+
+  return null;
+}
+
+/** Orden numérico; anchos en pulgadas (11, 31x10.50) van después de los métricos */
+function claveAncho(ancho: string): number {
+  const n = parseFloat(ancho);
+  return n < 100 ? 1000 + n : n;
+}
+
+function ordenarNumerico(valores: Iterable<string>, clave: (v: string) => number = parseFloat): string[] {
+  return [...new Set(valores)].sort((a, b) => clave(a) - clave(b));
 }
 
 @Component({
   selector: 'app-buscador-neumaticos',
-  standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [],
   templateUrl: './buscador-neumaticos.component.html',
   styleUrl: './buscador-neumaticos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BuscadorNeumaticosComponent {
+export class BuscadorNeumaticosComponent implements OnInit {
   private neumaticosService = inject(NeumaticosService);
   private router = inject(Router);
 
-  // Estados de la UI
-  isExpanded = signal(false);
-  hasSearched = signal(false);
+  readonly SIN_PERFIL = SIN_PERFIL;
 
-  // Datos del catálogo
-  allTires = signal<Neumatico[]>([]);
-  filteredResults = signal<Neumatico[]>([]);
+  // Estado de la UI
+  readonly isExpanded = signal(false);
+  readonly hasSearched = signal(false);
 
-  // Inputs del usuario (Cambiados a string vacío para los <select>)
-  searchCriteria = { width: '', profile: '', rim: '' };
+  // Selección del usuario (señales: así las listas dependientes se recalculan solas)
+  readonly ancho = signal('');
+  readonly perfil = signal('');
+  readonly rodado = signal('');
 
-  // Señal con todas las medidas individuales parseadas de manera estructurada
-  readonly medidasMapeadas = computed<MedidaEstructurada[]>(() => {
-    const lista: MedidaEstructurada[] = [];
+  private readonly catalogo = signal<Neumatico[]>([]);
+  readonly resultados = signal<Resultado[]>([]);
 
-    this.allTires().forEach(tire => {
-      const sizes = tire.measurement?.split(', ') ?? [];
-      sizes.forEach(size => {
-        // Regex para capturar los patrones estándar: Ancho/Perfil(R o ZR)Rodado
-        // Ejemplos: "215/65R16", "175R14C" (sin perfil), "31x10.50R15 LT"
-        const regexEstandar = /^(\d{3})\/(\d{2})(?:Z?R)(\d{2})/i;
-        const regexComercial = /^(\d{3})(R)(\d{2})/i; // Ejemplo: 175R14C -> Ancho 175, Perfil 80 (por defecto en van)
+  /** Todas las medidas del catálogo, interpretadas una sola vez */
+  private readonly medidas = computed<MedidaDeModelo[]>(() =>
+    this.catalogo().flatMap((neumatico) =>
+      (neumatico.measurement ?? '')
+        .split(',')
+        .map(parseMedida)
+        .filter((m): m is MedidaParseada => m !== null)
+        .map((m) => ({ ...m, neumatico })),
+    ),
+  );
 
-        if (regexEstandar.test(size)) {
-          const match = size.match(regexEstandar);
-          if (match) {
-            lista.push({ ancho: match[1], perfil: match[2], rodado: match[3] });
-          }
-        } else if (regexComercial.test(size)) {
-          const match = size.match(regexComercial);
-          if (match) {
-            lista.push({ ancho: match[1], perfil: '80', rodado: match[3] });
-          }
-        }
-      });
-    });
-    return lista;
+  // Opciones de cada selector: solo combinaciones que existen en el catálogo
+  readonly listaAnchos = computed(() => ordenarNumerico(this.medidas().map((m) => m.ancho), claveAncho));
+
+  readonly listaPerfiles = computed(() =>
+    ordenarNumerico(
+      this.medidas()
+        .filter((m) => m.ancho === this.ancho())
+        .map((m) => m.perfil),
+      (p) => (p === SIN_PERFIL ? Number.MAX_SAFE_INTEGER : parseFloat(p)),
+    ),
+  );
+
+  readonly listaRodados = computed(() =>
+    ordenarNumerico(
+      this.medidas()
+        .filter((m) => m.ancho === this.ancho() && m.perfil === this.perfil())
+        .map((m) => m.rodado),
+    ),
+  );
+
+  /** Medida seleccionada en formato legible, ej.: "205/55 R16" o "205 R16" */
+  readonly medidaSeleccionada = computed(() => {
+    const perfil = this.perfil() === SIN_PERFIL ? '' : `/${this.perfil()}`;
+    return `${this.ancho()}${perfil} R${this.rodado()}`;
   });
 
-  // Selectores Dinámicos Cascantizados / Filtrados según la selección previa
-  readonly listaAnchos = computed<string[]>(() => {
-    const anchos = this.medidasMapeadas().map(m => m.ancho);
-    return [...new Set(anchos)].sort((a, b) => parseInt(a) - parseInt(b));
-  });
-
-  readonly listaPerfiles = computed<string[]>(() => {
-    const targetWidth = this.searchCriteria.width;
-    const medidas = this.medidasMapeadas();
-
-    const perfiles = targetWidth
-      ? medidas.filter(m => m.ancho === targetWidth).map(m => m.perfil)
-      : medidas.map(m => m.perfil);
-
-    return [...new Set(perfiles)].sort((a, b) => parseInt(a) - parseInt(b));
-  });
-
-  readonly listaRodados = computed<string[]>(() => {
-    const targetWidth = this.searchCriteria.width;
-    const targetProfile = this.searchCriteria.profile;
-    let medidas = this.medidasMapeadas();
-
-    if (targetWidth) {
-      medidas = medidas.filter(m => m.ancho === targetWidth);
-    }
-    if (targetProfile) {
-      medidas = medidas.filter(m => m.perfil === targetProfile);
-    }
-
-    const rodados = medidas.map(m => m.rodado);
-    return [...new Set(rodados)].sort((a, b) => parseInt(a) - parseInt(b));
-  });
-
-  ngOnInit() {
+  ngOnInit(): void {
     this.neumaticosService.getModelosJson().subscribe({
-      next: (data) => this.allTires.set(data),
-      error: (err) => console.error('Error cargando JSON:', err)
+      next: (data) => this.catalogo.set(data),
+      error: (err) => console.error('Error cargando el catálogo de neumáticos:', err),
     });
   }
 
-  // Resetear campos dependientes si cambia el nivel superior
-  onAnchoChange() {
-    this.searchCriteria.profile = '';
-    this.searchCriteria.rim = '';
+  onAnchoChange(valor: string): void {
+    this.ancho.set(valor);
+    this.hasSearched.set(false);
+    // Si hay una sola opción posible, se completa sola
+    const perfiles = this.listaPerfiles();
+    this.onPerfilChange(perfiles.length === 1 ? perfiles[0] : '');
   }
 
-  onPerfilChange() {
-    this.searchCriteria.rim = '';
+  onPerfilChange(valor: string): void {
+    this.perfil.set(valor);
+    this.hasSearched.set(false);
+    const rodados = this.listaRodados();
+    this.rodado.set(valor && rodados.length === 1 ? rodados[0] : '');
   }
 
-  onSearch() {
-    const { width, profile, rim } = this.searchCriteria;
-    if (!width || !profile || !rim) return;
-
-    // Normalización de target: ancho + perfil + rodado (ej: 2156516)
-    const target = `${width}${profile}${rim}`;
-
-    const results = this.allTires().filter(tire => {
-      const sizes = tire.measurement?.split(', ') ?? [];
-
-      return sizes.some(size => {
-        // Manejo de cubiertas utilitarias sin perfil explícito en el string (ej: 175R14C -> 175/80R14)
-        if (/^\d{3}R\d{2}/i.test(size) && profile === '80') {
-          const cleanSize = size.replace(/[^0-9]/g, ''); // "17514"
-          const cleanTarget = `${width}${rim}`; // "17514"
-          return cleanSize === cleanTarget;
-        }
-
-        const cleanSize = size.replace(/[^0-9]/g, '');
-        return cleanSize === target;
-      });
-    });
-
-    this.filteredResults.set(results);
-    this.hasSearched.set(true);
+  onRodadoChange(valor: string): void {
+    this.rodado.set(valor);
+    this.hasSearched.set(false);
   }
 
-  toggleExpand() {
-    this.isExpanded.update(v => !v);
-    if (!this.isExpanded()) {
-      this.hasSearched.set(false);
-      this.filteredResults.set([]);
-      this.searchCriteria = { width: '', profile: '', rim: '' };
+  onSearch(): void {
+    const ancho = this.ancho();
+    const perfil = this.perfil();
+    const rodado = this.rodado();
+    if (!ancho || !perfil || !rodado) return;
+
+    const porModelo = new Map<string, Resultado>();
+    for (const m of this.medidas()) {
+      if (m.ancho !== ancho || m.perfil !== perfil || m.rodado !== rodado) continue;
+      const r = porModelo.get(m.neumatico.modelo) ?? { neumatico: m.neumatico, medidas: [] };
+      if (!r.medidas.includes(m.original)) r.medidas.push(m.original);
+      porModelo.set(m.neumatico.modelo, r);
     }
+
+    this.resultados.set([...porModelo.values()]);
+    this.hasSearched.set(true);
+    // Se cierra el panel: si queda abierto tapa los resultados
+    this.isExpanded.set(false);
   }
 
-  verDetalle(tire: Neumatico) {
-    const categoria = tire.category.toLowerCase();
-    const modeloId = tire.modelo;
-    this.router.navigate(['/models', categoria, 'model', modeloId]);
+  /** Abre o cierra el panel conservando la medida elegida */
+  toggleExpand(): void {
+    this.isExpanded.update((v) => !v);
+  }
+
+  /** Borra la búsqueda y cierra el panel */
+  limpiar(): void {
+    this.isExpanded.set(false);
+    this.hasSearched.set(false);
+    this.resultados.set([]);
+    this.ancho.set('');
+    this.perfil.set('');
+    this.rodado.set('');
+  }
+
+  verDetalle(tire: Neumatico): void {
+    this.router.navigate(['/models', tire.category.toLowerCase(), 'model', slugModelo(tire.modelo)]);
   }
 }

@@ -1,6 +1,30 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { Neumatico, NOMBRE_CATEGORIA, slugModelo } from '../../model/neumaticos-model';
+import { NeumaticosService } from '../../services/neumaticos.service';
+import { whatsappUrl } from '../../config/site.config';
+
+interface GrupoModelos {
+  categoria: string;
+  nombre: string;
+  modelos: { nombre: string; slug: string }[];
+}
+
+/** Agrupa los modelos por categoría, en el orden de NOMBRE_CATEGORIA */
+function agruparPorCategoria(neumaticos: Neumatico[]): GrupoModelos[] {
+  return Object.entries(NOMBRE_CATEGORIA)
+    .map(([categoria, nombre]) => ({
+      categoria,
+      nombre,
+      modelos: neumaticos
+        .filter(n => n.category.toLowerCase() === categoria)
+        .map(n => ({ nombre: n.modelo, slug: slugModelo(n.modelo) })),
+    }))
+    .filter(g => g.modelos.length > 0);
+}
 
 
 @Component({
@@ -11,7 +35,14 @@ import { Router, RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+  readonly whatsapp = whatsappUrl();
   isMobileMenuOpen = signal(false);
+  isModelsMenuOpen = signal(false);
+  readonly gruposModelos = toSignal(
+    inject(NeumaticosService).getModelosJson().pipe(map(agruparPorCategoria)),
+    { initialValue: [] as GrupoModelos[] },
+  );
+  private cierreModelos?: ReturnType<typeof setTimeout>;
   isScrolled = signal(false);
   private lastScrollTop = 0;
   private location = inject(Location)
@@ -36,6 +67,36 @@ export class HeaderComponent {
     }
 
     this.lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  }
+
+
+  /** En escritorio el desplegable se abre al pasar el mouse; en mobile, con el botón de la flecha */
+  abrirModelosHover() {
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+    clearTimeout(this.cierreModelos);
+    this.isModelsMenuOpen.set(true);
+  }
+
+  cerrarModelosHover() {
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+    // Pequeña demora para poder mover el mouse del enlace al panel sin que se cierre
+    this.cierreModelos = setTimeout(() => this.isModelsMenuOpen.set(false), 150);
+  }
+
+  toggleModelsMenu() {
+    this.isModelsMenuOpen.update(value => !value);
+  }
+
+  /** Cierra todos los menús al elegir un destino */
+  cerrarMenus() {
+    clearTimeout(this.cierreModelos);
+    this.isModelsMenuOpen.set(false);
+    this.isMobileMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    this.isModelsMenuOpen.set(false);
   }
 
   toggleMobileMenu() {

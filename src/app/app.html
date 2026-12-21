@@ -1,2 +1,16 @@
-<app-header></app-header>
-<router-outlet></router-outlet>
+<div
+    class="min-h-screen flex flex-col bg-[linear-gradient(to_right,var(--color-degrade-start),var(--color-degrade-end))] text-[var(--color-textos)]">
+    <!-- Header Fijo/Sticky -->
+    <app-header class="sticky top-0 z-50"></app-header>
+
+    <!-- Contenido Dinámico (crece según sea necesario) -->
+    <main class="flex-1">
+        <router-outlet></router-outlet>
+    </main>
+
+    <!-- Footer al final -->
+    <app-footer></app-footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <app-whatsapp-button></app-whatsapp-button>
+</div>
